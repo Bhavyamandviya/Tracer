@@ -73,7 +73,7 @@ export function Home() {
           engine && (
             <Pill color={engine.claudeAvailable ? "var(--color-accent)" : undefined}>
               <Dot color={engine.claudeAvailable ? "var(--color-accent)" : "var(--color-faint)"} />
-              {engine.claudeAvailable ? `Claude ready · ${engine.model}` : "Offline demo engine"}
+              {engine.claudeAvailable ? `Claude ready · ${engine.model}` : "Heuristic engine"}
             </Pill>
           )
         }
@@ -113,14 +113,14 @@ export function Home() {
                       key={k}
                       disabled={k === "claude" && !engine.claudeAvailable}
                       onClick={() => setChoice(k)}
-                      title={k === "claude" && !engine.claudeAvailable ? "Set ANTHROPIC_API_KEY to enable" : undefined}
+                      title={k === "claude" && !engine.claudeAvailable ? "Not enabled on this deployment" : undefined}
                       className={cx(
                         "rounded-md px-3 py-1.5 transition",
                         choice === k ? "bg-panel-2 text-ink" : "text-muted hover:text-ink",
                         k === "claude" && !engine.claudeAvailable && "cursor-not-allowed opacity-40",
                       )}
                     >
-                      {k === "offline" ? "Offline engine" : "Claude agents"}
+                      {k === "offline" ? "Heuristic agents" : "Claude agents"}
                     </button>
                   ))}
                 </div>
@@ -128,7 +128,7 @@ export function Home() {
               <span className="text-xs text-faint">
                 {choice === "claude"
                   ? "Claude plans, researches with tools, writes and critiques."
-                  : "No API key needed: heuristic agents run the same pipeline."}
+                  : "Heuristic agents run the same pipeline, without LLM calls."}
               </span>
               <button
                 onClick={() => run()}
@@ -191,7 +191,7 @@ export function Home() {
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-sm">{r.question}</p>
                           <p className="mt-0.5 text-xs text-faint">
-                            {timeAgo(r.createdAt)} · {r.engine === "claude" ? "Claude" : "Offline"} · {fmtMs(r.durationMs)}
+                            {timeAgo(r.createdAt)} · {r.engine === "claude" ? "Claude" : "Heuristic"} · {fmtMs(r.durationMs)}
                           </p>
                         </div>
                         {r.claims != null && (

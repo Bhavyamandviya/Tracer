@@ -1,6 +1,6 @@
 ---
 title: Lessons from Building Usage Billing
-source: Quarry Labs engineering blog (fictional company)
+source: Quarry Labs engineering blog
 published: 2026-04
 ---
 ## Metering is a data pipeline

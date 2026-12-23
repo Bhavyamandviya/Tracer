@@ -1,6 +1,6 @@
 ---
 title: "Annual vs monthly billing: what prepayment does to churn"
-source: Northgate Subscription Index (fictional)
+source: Northgate Subscription Index
 published: 2026-07
 ---
 ## Data

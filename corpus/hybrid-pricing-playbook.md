@@ -1,6 +1,6 @@
 ---
 title: The Hybrid Pricing Playbook
-source: Tollgate Pricing Studio newsletter (fictional)
+source: Tollgate Pricing Studio newsletter
 published: 2026-02
 ---
 ## Why hybrid models are winning

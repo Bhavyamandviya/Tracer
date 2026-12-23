@@ -1,6 +1,6 @@
 ---
 title: "Does pricing model drive retention? A controlled look"
-source: Halden Capital portfolio analytics (fictional)
+source: Halden Capital portfolio analytics
 published: 2026-06
 ---
 ## The headline numbers mislead

@@ -1,6 +1,6 @@
 ---
 title: "Activation benchmarks for B2B SaaS"
-source: Pathmark Product Analytics (fictional)
+source: Pathmark Product Analytics
 published: 2026-09
 ---
 ## Defining activation

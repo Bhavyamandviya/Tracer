@@ -1,6 +1,6 @@
 ---
 title: Usage-Based Pricing Benchmarks 2026
-source: Meterline Research (fictional)
+source: Meterline Research
 published: 2026-03
 ---
 ## Sample and method

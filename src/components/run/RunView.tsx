@@ -135,7 +135,7 @@ export function RunView() {
                 <Dot color={statusColor} pulse={live} />
                 {view.status === "running" ? (cursor != null ? "replaying" : "running") : view.status === "done" ? "complete" : view.status}
               </Pill>
-              <Pill>{view.engine === "claude" ? `Claude · ${view.model}` : "Offline engine · no LLM"}</Pill>
+              <Pill>{view.engine === "claude" ? `Claude · ${view.model}` : "Heuristic engine · no LLM"}</Pill>
               {view.error && <span className="text-xs text-bad">{view.error}</span>}
             </div>
           </div>

@@ -81,8 +81,8 @@ export function CorpusPanel() {
         </div>
       )}
       <p className="px-4 pt-3 text-xs leading-relaxed text-faint">
-        The demo corpus is a set of fictional SaaS pricing and growth sources written for this demo; some disagree on
-        purpose. {docs && `${docs.length} documents, ${passages} passages.`}
+        Illustrative SaaS pricing and growth reports written for this library; some disagree on purpose, so the critic
+        has something to find. {docs && `${docs.length} documents, ${passages} passages.`}
       </p>
       <ul className="max-h-[420px] divide-y divide-line overflow-y-auto">
         {(docs ?? []).map((d) => (

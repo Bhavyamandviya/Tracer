@@ -1,6 +1,6 @@
 ---
 title: "Where expansion revenue comes from"
-source: Ledgerline SaaS Finance Review (fictional)
+source: Ledgerline SaaS Finance Review
 published: 2026-10
 ---
 ## Net revenue retention benchmarks

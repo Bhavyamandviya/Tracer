@@ -1,6 +1,6 @@
 ---
 title: PLG Metrics for Developer Tools
-source: Stackyard Developer Economics Survey (fictional)
+source: Stackyard Developer Economics Survey
 published: 2026-05
 ---
 ## Developers convert differently

@@ -1,6 +1,6 @@
 ---
 title: "Developer tool pricing survey 2026"
-source: Stackwise Developer Economics (fictional)
+source: Stackwise Developer Economics
 published: 2026-06
 ---
 ## Sample

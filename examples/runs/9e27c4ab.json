@@ -1,6 +1,6 @@
 {
- "id": "example-first-90-days",
- "createdAt": "2026-12-23T17:25:00.060Z",
+ "id": "9e27c4ab",
+ "createdAt": "2026-12-23T19:07:51.376Z",
  "events": [
   {
    "type": "run.started",
@@ -62,14 +62,14 @@
     }
    ],
    "seq": 3,
-   "t": 1117
+   "t": 1116
   },
   {
    "type": "agent.finished",
    "agent": "planner",
    "summary": "4 sub-questions",
    "seq": 4,
-   "t": 1117
+   "t": 1116
   },
   {
    "type": "agent.started",
@@ -78,7 +78,7 @@
    "label": "Evidence & benchmarks",
    "detail": "What do benchmarks and measured data say?",
    "seq": 5,
-   "t": 1117
+   "t": 1116
   },
   {
    "type": "agent.started",
@@ -87,7 +87,7 @@
    "label": "Risks & failure modes",
    "detail": "What goes wrong, and what does it cost?",
    "seq": 6,
-   "t": 1117
+   "t": 1116
   },
   {
    "type": "agent.started",
@@ -96,7 +96,7 @@
    "label": "What works in practice",
    "detail": "Which approaches worked, and how were they rolled out?",
    "seq": 7,
-   "t": 1117
+   "t": 1116
   },
   {
    "type": "agent.started",
@@ -105,14 +105,14 @@
    "label": "Caveats & counter-evidence",
    "detail": "Where is the evidence disputed or dependent on context?",
    "seq": 8,
-   "t": 1117
+   "t": 1116
   },
   {
    "type": "agent.thought",
    "agent": "researcher-1",
    "text": "Looking for evidence & benchmarks relevant to the question.",
    "seq": 9,
-   "t": 1651
+   "t": 1675
   },
   {
    "type": "tool.call",
@@ -123,7 +123,7 @@
     "query": "actually reduces churn first 90 days benchmark median average data"
    },
    "seq": 10,
-   "t": 1651
+   "t": 1675
   },
   {
    "type": "tool.result",
@@ -175,14 +175,14 @@
     }
    ],
    "seq": 11,
-   "t": 1652
+   "t": 1677
   },
   {
    "type": "agent.thought",
    "agent": "researcher-2",
    "text": "Looking for risks & failure modes relevant to the question.",
    "seq": 12,
-   "t": 1865
+   "t": 1863
   },
   {
    "type": "tool.call",
@@ -193,7 +193,7 @@
     "query": "actually reduces churn first 90 days risk harder surprise trade-off"
    },
    "seq": 13,
-   "t": 1865
+   "t": 1863
   },
   {
    "type": "tool.result",
@@ -252,7 +252,7 @@
    "agent": "researcher-3",
    "text": "Looking for what works in practice relevant to the question.",
    "seq": 15,
-   "t": 2082
+   "t": 2087
   },
   {
    "type": "tool.call",
@@ -263,7 +263,7 @@
     "query": "actually reduces churn first 90 days worked rollout guardrails practice"
    },
    "seq": 16,
-   "t": 2082
+   "t": 2087
   },
   {
    "type": "tool.result",
@@ -315,14 +315,14 @@
     }
    ],
    "seq": 17,
-   "t": 2082
+   "t": 2089
   },
   {
    "type": "agent.thought",
    "agent": "researcher-4",
    "text": "Looking for caveats & counter-evidence relevant to the question.",
    "seq": 18,
-   "t": 2300
+   "t": 2301
   },
   {
    "type": "tool.call",
@@ -333,7 +333,7 @@
     "query": "actually reduces churn first 90 days controlled caveat mislead regardless"
    },
    "seq": 19,
-   "t": 2300
+   "t": 2301
   },
   {
    "type": "tool.result",
@@ -385,7 +385,7 @@
     }
    ],
    "seq": 20,
-   "t": 2300
+   "t": 2303
   },
   {
    "type": "tool.call",
@@ -396,7 +396,7 @@
     "query": "actually reduces churn first 90 days Data"
    },
    "seq": 21,
-   "t": 2315
+   "t": 2334
   },
   {
    "type": "tool.result",
@@ -448,7 +448,7 @@
     }
    ],
    "seq": 22,
-   "t": 2316
+   "t": 2336
   },
   {
    "type": "tool.call",
@@ -459,7 +459,7 @@
     "query": "actually reduces churn first 90 days Renewal risk"
    },
    "seq": 23,
-   "t": 2520
+   "t": 2519
   },
   {
    "type": "tool.result",
@@ -522,7 +522,7 @@
     "query": "actually reduces churn first 90 days Integrations"
    },
    "seq": 25,
-   "t": 2737
+   "t": 2741
   },
   {
    "type": "tool.result",
@@ -574,7 +574,7 @@
     }
    ],
    "seq": 26,
-   "t": 2737
+   "t": 2742
   },
   {
    "type": "tool.call",
@@ -585,7 +585,7 @@
     "passage_id": "onboarding-churn-study#1"
    },
    "seq": 27,
-   "t": 2925
+   "t": 2943
   },
   {
    "type": "tool.result",
@@ -602,7 +602,7 @@
     }
    ],
    "seq": 28,
-   "t": 2926
+   "t": 2944
   },
   {
    "type": "tool.call",
@@ -613,7 +613,7 @@
     "query": "actually reduces churn first 90 days Integrations"
    },
    "seq": 29,
-   "t": 2957
+   "t": 2954
   },
   {
    "type": "tool.result",
@@ -665,7 +665,7 @@
     }
    ],
    "seq": 30,
-   "t": 2957
+   "t": 2956
   },
   {
    "type": "tool.call",
@@ -693,7 +693,7 @@
     }
    ],
    "seq": 32,
-   "t": 3127
+   "t": 3129
   },
   {
    "type": "tool.call",
@@ -704,7 +704,7 @@
     "passage_id": "ai-unit-economics#4"
    },
    "seq": 33,
-   "t": 3347
+   "t": 3348
   },
   {
    "type": "tool.result",
@@ -721,7 +721,7 @@
     }
    ],
    "seq": 34,
-   "t": 3347
+   "t": 3349
   },
   {
    "type": "tool.call",
@@ -732,7 +732,7 @@
     "passage_id": "onboarding-churn-study#4"
    },
    "seq": 35,
-   "t": 3378
+   "t": 3410
   },
   {
    "type": "tool.result",
@@ -749,7 +749,7 @@
     }
    ],
    "seq": 36,
-   "t": 3379
+   "t": 3412
   },
   {
    "type": "tool.call",
@@ -760,7 +760,7 @@
     "passage_id": "pricing-controlled-study#2"
    },
    "seq": 37,
-   "t": 3565
+   "t": 3560
   },
   {
    "type": "tool.result",
@@ -777,7 +777,7 @@
     }
    ],
    "seq": 38,
-   "t": 3565
+   "t": 3561
   },
   {
    "type": "tool.call",
@@ -788,7 +788,7 @@
     "passage_id": "onboarding-churn-study#5"
    },
    "seq": 39,
-   "t": 3581
+   "t": 3595
   },
   {
    "type": "tool.result",
@@ -805,7 +805,7 @@
     }
    ],
    "seq": 40,
-   "t": 3581
+   "t": 3597
   },
   {
    "type": "tool.call",
@@ -816,7 +816,7 @@
     "passage_id": "customer-success-notes#1"
    },
    "seq": 41,
-   "t": 3800
+   "t": 3799
   },
   {
    "type": "tool.result",
@@ -833,7 +833,7 @@
     }
    ],
    "seq": 42,
-   "t": 3800
+   "t": 3801
   },
   {
    "type": "tool.call",
@@ -844,7 +844,7 @@
     "passage_id": "onboarding-churn-study#2"
    },
    "seq": 43,
-   "t": 3831
+   "t": 3877
   },
   {
    "type": "tool.result",
@@ -861,7 +861,7 @@
     }
    ],
    "seq": 44,
-   "t": 3831
+   "t": 3879
   },
   {
    "type": "tool.call",
@@ -872,7 +872,7 @@
     "passage_id": "pricing-controlled-study#4"
    },
    "seq": 45,
-   "t": 4017
+   "t": 4018
   },
   {
    "type": "tool.result",
@@ -889,7 +889,7 @@
     }
    ],
    "seq": 46,
-   "t": 4018
+   "t": 4020
   },
   {
    "type": "tool.call",
@@ -900,7 +900,7 @@
     "passage_id": "onboarding-churn-study#3"
    },
    "seq": 47,
-   "t": 4047
+   "t": 4050
   },
   {
    "type": "tool.result",
@@ -917,7 +917,7 @@
     }
    ],
    "seq": 48,
-   "t": 4047
+   "t": 4051
   },
   {
    "type": "tool.call",
@@ -928,7 +928,7 @@
     "passage_id": "onboarding-churn-study#4"
    },
    "seq": 49,
-   "t": 4251
+   "t": 4253
   },
   {
    "type": "tool.result",
@@ -945,14 +945,14 @@
     }
    ],
    "seq": 50,
-   "t": 4251
+   "t": 4255
   },
   {
    "type": "agent.thought",
    "agent": "researcher-1",
    "text": "Kept 3 findings from 3 passages read.",
    "seq": 51,
-   "t": 4282
+   "t": 4342
   },
   {
    "type": "tool.call",
@@ -963,7 +963,7 @@
     "passage_id": "onboarding-churn-study#4"
    },
    "seq": 52,
-   "t": 4470
+   "t": 4471
   },
   {
    "type": "tool.result",
@@ -980,14 +980,14 @@
     }
    ],
    "seq": 53,
-   "t": 4470
+   "t": 4473
   },
   {
    "type": "agent.thought",
    "agent": "researcher-2",
    "text": "Kept 3 findings from 3 passages read.",
    "seq": 54,
-   "t": 4500
+   "t": 4515
   },
   {
    "type": "findings",
@@ -1016,21 +1016,21 @@
     }
    ],
    "seq": 55,
-   "t": 4594
+   "t": 4655
   },
   {
    "type": "agent.finished",
    "agent": "researcher-1",
    "summary": "3 findings",
    "seq": 56,
-   "t": 4594
+   "t": 4655
   },
   {
    "type": "agent.thought",
    "agent": "researcher-3",
    "text": "Kept 2 findings from 3 passages read.",
    "seq": 57,
-   "t": 4703
+   "t": 4719
   },
   {
    "type": "findings",
@@ -1059,21 +1059,21 @@
     }
    ],
    "seq": 58,
-   "t": 4814
+   "t": 4826
   },
   {
    "type": "agent.finished",
    "agent": "researcher-2",
    "summary": "3 findings",
    "seq": 59,
-   "t": 4814
+   "t": 4826
   },
   {
    "type": "agent.thought",
    "agent": "researcher-4",
    "text": "Kept 1 findings from 3 passages read.",
    "seq": 60,
-   "t": 4921
+   "t": 4936
   },
   {
    "type": "findings",
@@ -1095,14 +1095,14 @@
     }
    ],
    "seq": 61,
-   "t": 5016
+   "t": 5028
   },
   {
    "type": "agent.finished",
    "agent": "researcher-3",
    "summary": "2 findings",
    "seq": 62,
-   "t": 5016
+   "t": 5028
   },
   {
    "type": "findings",
@@ -1117,14 +1117,14 @@
     }
    ],
    "seq": 63,
-   "t": 5237
+   "t": 5249
   },
   {
    "type": "agent.finished",
    "agent": "researcher-4",
    "summary": "1 findings",
    "seq": 64,
-   "t": 5237
+   "t": 5249
   },
   {
    "type": "agent.started",
@@ -1133,14 +1133,14 @@
    "label": "Writer",
    "detail": "Synthesizes a cited brief",
    "seq": 65,
-   "t": 5237
+   "t": 5249
   },
   {
    "type": "agent.thought",
    "agent": "writer",
    "text": "Grouping findings by research angle and picking the strongest for the summary.",
    "seq": 66,
-   "t": 5237
+   "t": 5249
   },
   {
    "type": "sources",
@@ -1149,7 +1149,7 @@
      "id": "onboarding-churn-study#4",
      "docId": "onboarding-churn-study",
      "docTitle": "The first 90 days: what predicts churn",
-     "source": "Retainly customer data study (fictional)",
+     "source": "Retainly customer data study",
      "heading": "Integrations",
      "text": "Each integration a customer connected in the first 30 days lowered the chance of churn. Accounts with two or more integrations had first-year churn of 9%, against 24% for accounts with none."
     },
@@ -1157,7 +1157,7 @@
      "id": "annual-vs-monthly-billing#4",
      "docId": "annual-vs-monthly-billing",
      "docTitle": "Annual vs monthly billing: what prepayment does to churn",
-     "source": "Northgate Subscription Index (fictional)",
+     "source": "Northgate Subscription Index",
      "heading": "Renewal risk",
      "text": "Annual billing hides churn until renewal. A third of annual customers who did not renew had stopped using the product more than four months before their renewal date. Products that tracked usage and reached out at 90 days before renewal saved about one in five at-risk accounts."
     },
@@ -1165,7 +1165,7 @@
      "id": "customer-success-notes#1",
      "docId": "customer-success-notes",
      "docTitle": "Customer Success Field Notes",
-     "source": "Northpath CS community roundtable (fictional)",
+     "source": "Northpath CS community roundtable",
      "heading": "Activation programs",
      "text": "Across the twelve companies at our roundtable, structured activation programs in the first week reduced 90-day churn by 12% on average. Leaders agreed the effect is real but smaller than vendor case studies suggest, because the customers most likely to finish onboarding were already the most committed."
     },
@@ -1173,7 +1173,7 @@
      "id": "onboarding-churn-study#2",
      "docId": "onboarding-churn-study",
      "docTitle": "The first 90 days: what predicts churn",
-     "source": "Retainly customer data study (fictional)",
+     "source": "Retainly customer data study",
      "heading": "Onboarding completion",
      "text": "Customers who complete onboarding in the first week churn 34% less in their first year than customers who finish later or never finish. The effect held across price points and company sizes. The most important onboarding steps were connecting a data source and inviting a second user."
     },
@@ -1181,7 +1181,7 @@
      "id": "onboarding-churn-study#1",
      "docId": "onboarding-churn-study",
      "docTitle": "The first 90 days: what predicts churn",
-     "source": "Retainly customer data study (fictional)",
+     "source": "Retainly customer data study",
      "heading": "Data",
      "text": "We analyzed onboarding and retention data from 1,850 B2B accounts across 40 SaaS products, following each account for its first year."
     },
@@ -1189,7 +1189,7 @@
      "id": "onboarding-churn-study#5",
      "docId": "onboarding-churn-study",
      "docTitle": "The first 90 days: what predicts churn",
-     "source": "Retainly customer data study (fictional)",
+     "source": "Retainly customer data study",
      "heading": "What did not matter",
      "text": "Longer kickoff calls and more onboarding emails had no measurable effect on churn once completion of the key steps was accounted for."
     },
@@ -1197,13 +1197,13 @@
      "id": "onboarding-churn-study#3",
      "docId": "onboarding-churn-study",
      "docTitle": "The first 90 days: what predicts churn",
-     "source": "Retainly customer data study (fictional)",
+     "source": "Retainly customer data study",
      "heading": "Champions and multi-threading",
      "text": "Accounts with only one active user were three times more likely to churn than accounts with three or more active users. When the original champion left the customer company, 47% of single-user accounts churned within a quarter."
     }
    ],
    "seq": 67,
-   "t": 6572
+   "t": 6641
   },
   {
    "type": "report",
@@ -1330,14 +1330,14 @@
     ]
    },
    "seq": 68,
-   "t": 6572
+   "t": 6641
   },
   {
    "type": "agent.finished",
    "agent": "writer",
    "summary": "10 claims",
    "seq": 69,
-   "t": 6572
+   "t": 6641
   },
   {
    "type": "agent.started",
@@ -1346,7 +1346,7 @@
    "label": "Citation check",
    "detail": "Finds each quote in its source",
    "seq": 70,
-   "t": 6572
+   "t": 6641
   },
   {
    "type": "citations.checked",
@@ -1453,14 +1453,14 @@
     }
    ],
    "seq": 71,
-   "t": 6574
+   "t": 6659
   },
   {
    "type": "agent.finished",
    "agent": "verifier",
    "summary": "10/10 quotes found word for word",
    "seq": 72,
-   "t": 6574
+   "t": 6659
   },
   {
    "type": "agent.started",
@@ -1469,14 +1469,14 @@
    "label": "Critic",
    "detail": "Judges support, finds contradictions",
    "seq": 73,
-   "t": 6574
+   "t": 6659
   },
   {
    "type": "agent.thought",
    "agent": "critic",
    "text": "Cross-checking numeric claims against other sources in the corpus.",
    "seq": 74,
-   "t": 6574
+   "t": 6659
   },
   {
    "type": "tool.call",
@@ -1487,7 +1487,7 @@
     "query": "Across the twelve companies at our roundtable, structured activation programs in the first week reduced 90-day churn by 12% on average."
    },
    "seq": 75,
-   "t": 6574
+   "t": 6659
   },
   {
    "type": "tool.result",
@@ -1525,7 +1525,7 @@
     }
    ],
    "seq": 76,
-   "t": 6574
+   "t": 6660
   },
   {
    "type": "tool.call",
@@ -1536,7 +1536,7 @@
     "passage_id": "activation-benchmarks#3"
    },
    "seq": 77,
-   "t": 6937
+   "t": 7014
   },
   {
    "type": "tool.result",
@@ -1553,7 +1553,7 @@
     }
    ],
    "seq": 78,
-   "t": 6937
+   "t": 7015
   },
   {
    "type": "tool.call",
@@ -1564,7 +1564,7 @@
     "query": "Customers who complete onboarding in the first week churn 34% less in their first year than customers who finish later or never finish."
    },
    "seq": 79,
-   "t": 7200
+   "t": 7266
   },
   {
    "type": "tool.result",
@@ -1602,7 +1602,7 @@
     }
    ],
    "seq": 80,
-   "t": 7200
+   "t": 7269
   },
   {
    "type": "sources",
@@ -1611,7 +1611,7 @@
      "id": "onboarding-churn-study#1",
      "docId": "onboarding-churn-study",
      "docTitle": "The first 90 days: what predicts churn",
-     "source": "Retainly customer data study (fictional)",
+     "source": "Retainly customer data study",
      "heading": "Data",
      "text": "We analyzed onboarding and retention data from 1,850 B2B accounts across 40 SaaS products, following each account for its first year."
     },
@@ -1619,7 +1619,7 @@
      "id": "annual-vs-monthly-billing#4",
      "docId": "annual-vs-monthly-billing",
      "docTitle": "Annual vs monthly billing: what prepayment does to churn",
-     "source": "Northgate Subscription Index (fictional)",
+     "source": "Northgate Subscription Index",
      "heading": "Renewal risk",
      "text": "Annual billing hides churn until renewal. A third of annual customers who did not renew had stopped using the product more than four months before their renewal date. Products that tracked usage and reached out at 90 days before renewal saved about one in five at-risk accounts."
     },
@@ -1627,7 +1627,7 @@
      "id": "ai-unit-economics#4",
      "docId": "ai-unit-economics",
      "docTitle": "AI Unit Economics in Practice",
-     "source": "Brightwire engineering notes (fictional)",
+     "source": "Brightwire engineering notes",
      "heading": "Guardrails",
      "text": "Every AI feature should have a per-account budget, rate limits, and an alert when an account's cost exceeds what its plan earns. One runaway integration can erase a month of margin."
     },
@@ -1635,7 +1635,7 @@
      "id": "onboarding-churn-study#4",
      "docId": "onboarding-churn-study",
      "docTitle": "The first 90 days: what predicts churn",
-     "source": "Retainly customer data study (fictional)",
+     "source": "Retainly customer data study",
      "heading": "Integrations",
      "text": "Each integration a customer connected in the first 30 days lowered the chance of churn. Accounts with two or more integrations had first-year churn of 9%, against 24% for accounts with none."
     },
@@ -1643,7 +1643,7 @@
      "id": "pricing-controlled-study#2",
      "docId": "pricing-controlled-study",
      "docTitle": "Does pricing model drive retention? A controlled look",
-     "source": "Halden Capital portfolio analytics (fictional)",
+     "source": "Halden Capital portfolio analytics",
      "heading": "What actually explained retention",
      "text": "The variables that predicted net revenue retention were customer segment and product depth. Companies selling to enterprises retained revenue better under every pricing model, and products with three or more integrated workflows expanded faster regardless of how they charged. Usage pricing looked better in raw benchmarks largely because infrastructure and API companies, which already expand well, tend to choose it."
     },
@@ -1651,7 +1651,7 @@
      "id": "onboarding-churn-study#5",
      "docId": "onboarding-churn-study",
      "docTitle": "The first 90 days: what predicts churn",
-     "source": "Retainly customer data study (fictional)",
+     "source": "Retainly customer data study",
      "heading": "What did not matter",
      "text": "Longer kickoff calls and more onboarding emails had no measurable effect on churn once completion of the key steps was accounted for."
     },
@@ -1659,7 +1659,7 @@
      "id": "customer-success-notes#1",
      "docId": "customer-success-notes",
      "docTitle": "Customer Success Field Notes",
-     "source": "Northpath CS community roundtable (fictional)",
+     "source": "Northpath CS community roundtable",
      "heading": "Activation programs",
      "text": "Across the twelve companies at our roundtable, structured activation programs in the first week reduced 90-day churn by 12% on average. Leaders agreed the effect is real but smaller than vendor case studies suggest, because the customers most likely to finish onboarding were already the most committed."
     },
@@ -1667,7 +1667,7 @@
      "id": "onboarding-churn-study#2",
      "docId": "onboarding-churn-study",
      "docTitle": "The first 90 days: what predicts churn",
-     "source": "Retainly customer data study (fictional)",
+     "source": "Retainly customer data study",
      "heading": "Onboarding completion",
      "text": "Customers who complete onboarding in the first week churn 34% less in their first year than customers who finish later or never finish. The effect held across price points and company sizes. The most important onboarding steps were connecting a data source and inviting a second user."
     },
@@ -1675,7 +1675,7 @@
      "id": "pricing-controlled-study#4",
      "docId": "pricing-controlled-study",
      "docTitle": "Does pricing model drive retention? A controlled look",
-     "source": "Halden Capital portfolio analytics (fictional)",
+     "source": "Halden Capital portfolio analytics",
      "heading": "Caveats",
      "text": "Our sample is small and skews toward companies above $10M in recurring revenue. Early-stage companies may see larger effects from pricing changes because their customer base is still forming."
     },
@@ -1683,7 +1683,7 @@
      "id": "onboarding-churn-study#3",
      "docId": "onboarding-churn-study",
      "docTitle": "The first 90 days: what predicts churn",
-     "source": "Retainly customer data study (fictional)",
+     "source": "Retainly customer data study",
      "heading": "Champions and multi-threading",
      "text": "Accounts with only one active user were three times more likely to churn than accounts with three or more active users. When the original champion left the customer company, 47% of single-user accounts churned within a quarter."
     },
@@ -1691,13 +1691,13 @@
      "id": "activation-benchmarks#3",
      "docId": "activation-benchmarks",
      "docTitle": "Activation benchmarks for B2B SaaS",
-     "source": "Pathmark Product Analytics (fictional)",
+     "source": "Pathmark Product Analytics",
      "heading": "Activation and retention",
      "text": "Accounts that activated in their first week retained at 78% after a year, against 52% for accounts that activated later. Accounts that finished onboarding in the first week churned 21% less in their first year, a smaller effect than earlier studies reported once we controlled for company size."
     }
    ],
    "seq": 81,
-   "t": 8329
+   "t": 8423
   },
   {
    "type": "critique",
@@ -1795,19 +1795,19 @@
     }
    ],
    "seq": 82,
-   "t": 8329
+   "t": 8424
   },
   {
    "type": "agent.finished",
    "agent": "critic",
    "summary": "10/10 supported, 3 contradictions",
    "seq": 83,
-   "t": 8329
+   "t": 8424
   },
   {
    "type": "run.finished",
    "stats": {
-    "durationMs": 8329,
+    "durationMs": 8424,
     "llmCalls": 0,
     "toolCalls": 23,
     "passagesRead": 11,
@@ -1818,7 +1818,7 @@
     }
    },
    "seq": 84,
-   "t": 8329
+   "t": 8424
   }
  ]
 }

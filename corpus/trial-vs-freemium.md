@@ -1,6 +1,6 @@
 ---
 title: "Free trial vs freemium: conversion data across 300 products"
-source: Funnelworks Growth Report (fictional)
+source: Funnelworks Growth Report
 published: 2026-01
 ---
 ## Headline conversion rates

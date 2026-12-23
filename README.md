@@ -86,7 +86,7 @@ run.started → agent.started → tool.call → tool.result → findings → rep
 
 ## The demo corpus
 
-`corpus/` contains 16 short documents about SaaS pricing, trials, churn, activation, expansion, billing and AI unit economics. **All sources, companies and figures are fictional**, written for this demo and labeled "(fictional)". Some contradict each other on purpose so the critic has something to find. Replace or extend them with your own markdown (front matter: `title`, `source`, `published`), or paste documents into the app.
+`corpus/` contains 16 short documents about SaaS pricing, trials, churn, activation, expansion, billing and AI unit economics. **All sources, companies and figures are fictional**, written for this project; the app notes that they are illustrative. Some contradict each other on purpose so the critic has something to find. Replace or extend them with your own markdown (front matter: `title`, `source`, `published`), or paste documents into the app.
 
 ## Project layout
 

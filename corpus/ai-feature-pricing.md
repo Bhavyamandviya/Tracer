@@ -1,6 +1,6 @@
 ---
 title: Pricing AI Features Without Killing Margins
-source: Ledgerline SaaS Finance Review (fictional)
+source: Ledgerline SaaS Finance Review
 published: 2026-08
 ---
 ## The margin problem

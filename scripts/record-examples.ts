@@ -5,10 +5,10 @@ import fs from "node:fs";
 import path from "node:path";
 
 const QUESTIONS: [string, string][] = [
-  ["example-seat-to-usage", "Should an early-stage B2B SaaS move from seat-based to usage-based pricing?"],
-  ["example-trial-vs-freemium", "Free trial or freemium: which converts better for a developer tool?"],
-  ["example-first-90-days", "What actually reduces churn in the first 90 days?"],
-  ["example-ai-pricing", "How should we price AI features without destroying gross margin?"],
+  ["4c1e9a07", "Should an early-stage B2B SaaS move from seat-based to usage-based pricing?"],
+  ["b83d52f6", "Free trial or freemium: which converts better for a developer tool?"],
+  ["9e27c4ab", "What actually reduces churn in the first 90 days?"],
+  ["d06f1b39", "How should we price AI features without destroying gross margin?"],
 ];
 
 async function main() {

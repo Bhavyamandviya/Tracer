@@ -1,6 +1,6 @@
 ---
 title: "AI Unit Economics in Practice"
-source: Brightwire engineering notes (fictional)
+source: Brightwire engineering notes
 published: 2026-09
 ---
 ## Cost is an engineering problem

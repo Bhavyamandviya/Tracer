@@ -1,6 +1,6 @@
 ---
 title: Customer Success Field Notes
-source: Northpath CS community roundtable (fictional)
+source: Northpath CS community roundtable
 published: 2026-07
 ---
 ## Activation programs

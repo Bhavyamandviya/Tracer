@@ -1,6 +1,6 @@
 {
- "id": "example-ai-pricing",
- "createdAt": "2026-12-23T17:26:00.060Z",
+ "id": "d06f1b39",
+ "createdAt": "2026-12-23T19:08:51.376Z",
  "events": [
   {
    "type": "run.started",
@@ -112,7 +112,7 @@
    "agent": "researcher-1",
    "text": "Looking for evidence & benchmarks relevant to the question.",
    "seq": 9,
-   "t": 1652
+   "t": 1677
   },
   {
    "type": "tool.call",
@@ -123,7 +123,7 @@
     "query": "price AI features without destroying gross margin benchmark median average data"
    },
    "seq": 10,
-   "t": 1652
+   "t": 1677
   },
   {
    "type": "tool.result",
@@ -175,7 +175,7 @@
     }
    ],
    "seq": 11,
-   "t": 1652
+   "t": 1680
   },
   {
    "type": "agent.thought",
@@ -245,14 +245,14 @@
     }
    ],
    "seq": 14,
-   "t": 1866
+   "t": 1867
   },
   {
    "type": "agent.thought",
    "agent": "researcher-3",
    "text": "Looking for what works in practice relevant to the question.",
    "seq": 15,
-   "t": 2082
+   "t": 2090
   },
   {
    "type": "tool.call",
@@ -263,7 +263,7 @@
     "query": "price AI features without destroying gross margin worked rollout guardrails practice"
    },
    "seq": 16,
-   "t": 2082
+   "t": 2090
   },
   {
    "type": "tool.result",
@@ -315,14 +315,14 @@
     }
    ],
    "seq": 17,
-   "t": 2083
+   "t": 2098
   },
   {
    "type": "agent.thought",
    "agent": "researcher-4",
    "text": "Looking for caveats & counter-evidence relevant to the question.",
    "seq": 18,
-   "t": 2300
+   "t": 2303
   },
   {
    "type": "tool.call",
@@ -333,7 +333,7 @@
     "query": "price AI features without destroying gross margin controlled caveat mislead regardless"
    },
    "seq": 19,
-   "t": 2300
+   "t": 2303
   },
   {
    "type": "tool.result",
@@ -385,7 +385,7 @@
     }
    ],
    "seq": 20,
-   "t": 2301
+   "t": 2305
   },
   {
    "type": "tool.call",
@@ -396,7 +396,7 @@
     "query": "price AI features without destroying gross margin The margin problem"
    },
    "seq": 21,
-   "t": 2316
+   "t": 2336
   },
   {
    "type": "tool.result",
@@ -448,7 +448,7 @@
     }
    ],
    "seq": 22,
-   "t": 2316
+   "t": 2338
   },
   {
    "type": "tool.call",
@@ -511,7 +511,7 @@
     }
    ],
    "seq": 24,
-   "t": 2520
+   "t": 2521
   },
   {
    "type": "tool.call",
@@ -522,7 +522,7 @@
     "query": "price AI features without destroying gross margin The margin problem"
    },
    "seq": 25,
-   "t": 2738
+   "t": 2750
   },
   {
    "type": "tool.result",
@@ -574,7 +574,7 @@
     }
    ],
    "seq": 26,
-   "t": 2738
+   "t": 2752
   },
   {
    "type": "tool.call",
@@ -585,7 +585,7 @@
     "passage_id": "ai-feature-pricing#1"
    },
    "seq": 27,
-   "t": 2926
+   "t": 2945
   },
   {
    "type": "tool.result",
@@ -602,7 +602,7 @@
     }
    ],
    "seq": 28,
-   "t": 2926
+   "t": 2949
   },
   {
    "type": "tool.call",
@@ -613,7 +613,7 @@
     "query": "price AI features without destroying gross margin The margin problem"
    },
    "seq": 29,
-   "t": 2957
+   "t": 2956
   },
   {
    "type": "tool.result",
@@ -665,7 +665,7 @@
     }
    ],
    "seq": 30,
-   "t": 2957
+   "t": 2958
   },
   {
    "type": "tool.call",
@@ -676,7 +676,7 @@
     "passage_id": "ai-feature-pricing#4"
    },
    "seq": 31,
-   "t": 3127
+   "t": 3130
   },
   {
    "type": "tool.result",
@@ -693,7 +693,7 @@
     }
    ],
    "seq": 32,
-   "t": 3127
+   "t": 3131
   },
   {
    "type": "tool.call",
@@ -704,7 +704,7 @@
     "passage_id": "ai-unit-economics#4"
    },
    "seq": 33,
-   "t": 3347
+   "t": 3358
   },
   {
    "type": "tool.result",
@@ -721,7 +721,7 @@
     }
    ],
    "seq": 34,
-   "t": 3347
+   "t": 3361
   },
   {
    "type": "tool.call",
@@ -732,7 +732,7 @@
     "passage_id": "ai-unit-economics#1"
    },
    "seq": 35,
-   "t": 3379
+   "t": 3413
   },
   {
    "type": "tool.result",
@@ -749,7 +749,7 @@
     }
    ],
    "seq": 36,
-   "t": 3379
+   "t": 3415
   },
   {
    "type": "tool.call",
@@ -760,7 +760,7 @@
     "passage_id": "pricing-controlled-study#4"
    },
    "seq": 37,
-   "t": 3565
+   "t": 3561
   },
   {
    "type": "tool.result",
@@ -777,7 +777,7 @@
     }
    ],
    "seq": 38,
-   "t": 3565
+   "t": 3561
   },
   {
    "type": "tool.call",
@@ -788,7 +788,7 @@
     "passage_id": "ai-feature-pricing#2"
    },
    "seq": 39,
-   "t": 3581
+   "t": 3597
   },
   {
    "type": "tool.result",
@@ -805,7 +805,7 @@
     }
    ],
    "seq": 40,
-   "t": 3581
+   "t": 3598
   },
   {
    "type": "tool.call",
@@ -816,7 +816,7 @@
     "passage_id": "ai-feature-pricing#1"
    },
    "seq": 41,
-   "t": 3800
+   "t": 3811
   },
   {
    "type": "tool.result",
@@ -833,7 +833,7 @@
     }
    ],
    "seq": 42,
-   "t": 3800
+   "t": 3812
   },
   {
    "type": "tool.call",
@@ -844,7 +844,7 @@
     "passage_id": "ai-feature-pricing#3"
    },
    "seq": 43,
-   "t": 3831
+   "t": 3879
   },
   {
    "type": "tool.result",
@@ -861,7 +861,7 @@
     }
    ],
    "seq": 44,
-   "t": 3832
+   "t": 3880
   },
   {
    "type": "tool.call",
@@ -872,7 +872,7 @@
     "passage_id": "ai-feature-pricing#1"
    },
    "seq": 45,
-   "t": 4018
+   "t": 4020
   },
   {
    "type": "tool.result",
@@ -889,7 +889,7 @@
     }
    ],
    "seq": 46,
-   "t": 4019
+   "t": 4021
   },
   {
    "type": "tool.call",
@@ -900,7 +900,7 @@
     "passage_id": "ai-unit-economics#2"
    },
    "seq": 47,
-   "t": 4047
+   "t": 4052
   },
   {
    "type": "tool.result",
@@ -917,7 +917,7 @@
     }
    ],
    "seq": 48,
-   "t": 4048
+   "t": 4053
   },
   {
    "type": "tool.call",
@@ -928,7 +928,7 @@
     "passage_id": "ai-unit-economics#1"
    },
    "seq": 49,
-   "t": 4251
+   "t": 4264
   },
   {
    "type": "tool.result",
@@ -945,14 +945,14 @@
     }
    ],
    "seq": 50,
-   "t": 4251
+   "t": 4268
   },
   {
    "type": "agent.thought",
    "agent": "researcher-1",
    "text": "Kept 3 findings from 3 passages read.",
    "seq": 51,
-   "t": 4283
+   "t": 4343
   },
   {
    "type": "tool.call",
@@ -963,7 +963,7 @@
     "passage_id": "ai-unit-economics#1"
    },
    "seq": 52,
-   "t": 4470
+   "t": 4473
   },
   {
    "type": "tool.result",
@@ -980,14 +980,14 @@
     }
    ],
    "seq": 53,
-   "t": 4470
+   "t": 4474
   },
   {
    "type": "agent.thought",
    "agent": "researcher-2",
    "text": "Kept 3 findings from 3 passages read.",
    "seq": 54,
-   "t": 4500
+   "t": 4515
   },
   {
    "type": "findings",
@@ -1016,21 +1016,21 @@
     }
    ],
    "seq": 55,
-   "t": 4594
+   "t": 4655
   },
   {
    "type": "agent.finished",
    "agent": "researcher-1",
    "summary": "3 findings",
    "seq": 56,
-   "t": 4594
+   "t": 4655
   },
   {
    "type": "agent.thought",
    "agent": "researcher-3",
    "text": "Kept 3 findings from 3 passages read.",
    "seq": 57,
-   "t": 4703
+   "t": 4719
   },
   {
    "type": "findings",
@@ -1059,21 +1059,21 @@
     }
    ],
    "seq": 58,
-   "t": 4814
+   "t": 4826
   },
   {
    "type": "agent.finished",
    "agent": "researcher-2",
    "summary": "3 findings",
    "seq": 59,
-   "t": 4814
+   "t": 4826
   },
   {
    "type": "agent.thought",
    "agent": "researcher-4",
    "text": "Kept 2 findings from 3 passages read.",
    "seq": 60,
-   "t": 4921
+   "t": 4936
   },
   {
    "type": "findings",
@@ -1102,14 +1102,14 @@
     }
    ],
    "seq": 61,
-   "t": 5016
+   "t": 5028
   },
   {
    "type": "agent.finished",
    "agent": "researcher-3",
    "summary": "3 findings",
    "seq": 62,
-   "t": 5016
+   "t": 5028
   },
   {
    "type": "findings",
@@ -1131,14 +1131,14 @@
     }
    ],
    "seq": 63,
-   "t": 5237
+   "t": 5249
   },
   {
    "type": "agent.finished",
    "agent": "researcher-4",
    "summary": "2 findings",
    "seq": 64,
-   "t": 5237
+   "t": 5249
   },
   {
    "type": "agent.started",
@@ -1147,14 +1147,14 @@
    "label": "Writer",
    "detail": "Synthesizes a cited brief",
    "seq": 65,
-   "t": 5237
+   "t": 5249
   },
   {
    "type": "agent.thought",
    "agent": "writer",
    "text": "Grouping findings by research angle and picking the strongest for the summary.",
    "seq": 66,
-   "t": 5237
+   "t": 5249
   },
   {
    "type": "sources",
@@ -1163,7 +1163,7 @@
      "id": "ai-feature-pricing#1",
      "docId": "ai-feature-pricing",
      "docTitle": "Pricing AI Features Without Killing Margins",
-     "source": "Ledgerline SaaS Finance Review (fictional)",
+     "source": "Ledgerline SaaS Finance Review",
      "heading": "The margin problem",
      "text": "Traditional SaaS runs at gross margins near 80%. AI features break that assumption because every request carries a model inference cost. In our review of 58 SaaS companies, products with AI features carry gross margins of 50% to 60%, and margins fell further when heavy users were not charged more."
     },
@@ -1171,7 +1171,7 @@
      "id": "ai-feature-pricing#2",
      "docId": "ai-feature-pricing",
      "docTitle": "Pricing AI Features Without Killing Margins",
-     "source": "Ledgerline SaaS Finance Review (fictional)",
+     "source": "Ledgerline SaaS Finance Review",
      "heading": "Bundling vs charging separately",
      "text": "Companies that bundled AI into existing plans at no extra charge saw adoption climb fastest but lost the most margin. Companies that charged a separate AI add-on protected margin but saw adoption of the add-on stall near 20% of accounts."
     },
@@ -1179,7 +1179,7 @@
      "id": "ai-unit-economics#4",
      "docId": "ai-unit-economics",
      "docTitle": "AI Unit Economics in Practice",
-     "source": "Brightwire engineering notes (fictional)",
+     "source": "Brightwire engineering notes",
      "heading": "Guardrails",
      "text": "Every AI feature should have a per-account budget, rate limits, and an alert when an account's cost exceeds what its plan earns. One runaway integration can erase a month of margin."
     },
@@ -1187,7 +1187,7 @@
      "id": "ai-unit-economics#1",
      "docId": "ai-unit-economics",
      "docTitle": "AI Unit Economics in Practice",
-     "source": "Brightwire engineering notes (fictional)",
+     "source": "Brightwire engineering notes",
      "heading": "Cost is an engineering problem",
      "text": "The cost of an AI feature is mostly decided by architecture, not by the model price list. With prompt caching, request routing and careful context management, well-architected AI features can keep gross margin above 75%, close to traditional SaaS."
     },
@@ -1195,7 +1195,7 @@
      "id": "ai-feature-pricing#3",
      "docId": "ai-feature-pricing",
      "docTitle": "Pricing AI Features Without Killing Margins",
-     "source": "Ledgerline SaaS Finance Review (fictional)",
+     "source": "Ledgerline SaaS Finance Review",
      "heading": "Credits as the middle path",
      "text": "The most common approach in 2026 is AI credits: each plan includes a monthly allowance of AI actions, with paid top-ups beyond it. Credits keep the price simple for light users and make heavy users pay for what they consume. Credit-based plans held gross margin about 12 points higher than unlimited bundles in our sample."
     },
@@ -1203,7 +1203,7 @@
      "id": "ai-feature-pricing#4",
      "docId": "ai-feature-pricing",
      "docTitle": "Pricing AI Features Without Killing Margins",
-     "source": "Ledgerline SaaS Finance Review (fictional)",
+     "source": "Ledgerline SaaS Finance Review",
      "heading": "Price on outcomes, not tokens",
      "text": "Customers do not understand tokens. Price on the unit of work the customer recognizes, such as a summarized call, a drafted reply, or a researched account, and absorb the variance in model cost underneath."
     },
@@ -1211,13 +1211,13 @@
      "id": "ai-unit-economics#2",
      "docId": "ai-unit-economics",
      "docTitle": "AI Unit Economics in Practice",
-     "source": "Brightwire engineering notes (fictional)",
+     "source": "Brightwire engineering notes",
      "heading": "Techniques that moved the number",
      "text": "Prompt caching was the biggest single lever: reusing a stable system prompt and shared documents cut input cost by more than half for our chat features. Routing simple requests to a smaller model and reserving the largest model for hard tasks cut average cost per request by about 40%. Trimming retrieved context to the passages that matter reduced cost and improved answer quality at the same time."
     }
    ],
    "seq": 67,
-   "t": 6575
+   "t": 6671
   },
   {
    "type": "report",
@@ -1344,14 +1344,14 @@
     ]
    },
    "seq": 68,
-   "t": 6575
+   "t": 6671
   },
   {
    "type": "agent.finished",
    "agent": "writer",
    "summary": "10 claims",
    "seq": 69,
-   "t": 6575
+   "t": 6671
   },
   {
    "type": "agent.started",
@@ -1360,7 +1360,7 @@
    "label": "Citation check",
    "detail": "Finds each quote in its source",
    "seq": 70,
-   "t": 6575
+   "t": 6671
   },
   {
    "type": "citations.checked",
@@ -1467,14 +1467,14 @@
     }
    ],
    "seq": 71,
-   "t": 6577
+   "t": 6687
   },
   {
    "type": "agent.finished",
    "agent": "verifier",
    "summary": "10/10 quotes found word for word",
    "seq": 72,
-   "t": 6577
+   "t": 6687
   },
   {
    "type": "agent.started",
@@ -1483,14 +1483,14 @@
    "label": "Critic",
    "detail": "Judges support, finds contradictions",
    "seq": 73,
-   "t": 6577
+   "t": 6687
   },
   {
    "type": "agent.thought",
    "agent": "critic",
    "text": "Cross-checking numeric claims against other sources in the corpus.",
    "seq": 74,
-   "t": 6577
+   "t": 6687
   },
   {
    "type": "tool.call",
@@ -1501,7 +1501,7 @@
     "query": "In our review of 58 SaaS companies, products with AI features carry gross margins of 50% to 60%, and margins fell further when heavy users were not charged more."
    },
    "seq": 75,
-   "t": 6577
+   "t": 6687
   },
   {
    "type": "tool.result",
@@ -1539,7 +1539,7 @@
     }
    ],
    "seq": 76,
-   "t": 6577
+   "t": 6689
   },
   {
    "type": "tool.call",
@@ -1550,7 +1550,7 @@
     "query": "With prompt caching, request routing and careful context management, well-architected AI features can keep gross margin above 75%, close to traditional SaaS."
    },
    "seq": 77,
-   "t": 7200
+   "t": 7297
   },
   {
    "type": "tool.result",
@@ -1588,7 +1588,7 @@
     }
    ],
    "seq": 78,
-   "t": 7200
+   "t": 7298
   },
   {
    "type": "sources",
@@ -1597,7 +1597,7 @@
      "id": "ai-feature-pricing#1",
      "docId": "ai-feature-pricing",
      "docTitle": "Pricing AI Features Without Killing Margins",
-     "source": "Ledgerline SaaS Finance Review (fictional)",
+     "source": "Ledgerline SaaS Finance Review",
      "heading": "The margin problem",
      "text": "Traditional SaaS runs at gross margins near 80%. AI features break that assumption because every request carries a model inference cost. In our review of 58 SaaS companies, products with AI features carry gross margins of 50% to 60%, and margins fell further when heavy users were not charged more."
     },
@@ -1605,7 +1605,7 @@
      "id": "ai-feature-pricing#4",
      "docId": "ai-feature-pricing",
      "docTitle": "Pricing AI Features Without Killing Margins",
-     "source": "Ledgerline SaaS Finance Review (fictional)",
+     "source": "Ledgerline SaaS Finance Review",
      "heading": "Price on outcomes, not tokens",
      "text": "Customers do not understand tokens. Price on the unit of work the customer recognizes, such as a summarized call, a drafted reply, or a researched account, and absorb the variance in model cost underneath."
     },
@@ -1613,7 +1613,7 @@
      "id": "ai-unit-economics#4",
      "docId": "ai-unit-economics",
      "docTitle": "AI Unit Economics in Practice",
-     "source": "Brightwire engineering notes (fictional)",
+     "source": "Brightwire engineering notes",
      "heading": "Guardrails",
      "text": "Every AI feature should have a per-account budget, rate limits, and an alert when an account's cost exceeds what its plan earns. One runaway integration can erase a month of margin."
     },
@@ -1621,7 +1621,7 @@
      "id": "ai-unit-economics#1",
      "docId": "ai-unit-economics",
      "docTitle": "AI Unit Economics in Practice",
-     "source": "Brightwire engineering notes (fictional)",
+     "source": "Brightwire engineering notes",
      "heading": "Cost is an engineering problem",
      "text": "The cost of an AI feature is mostly decided by architecture, not by the model price list. With prompt caching, request routing and careful context management, well-architected AI features can keep gross margin above 75%, close to traditional SaaS."
     },
@@ -1629,7 +1629,7 @@
      "id": "pricing-controlled-study#4",
      "docId": "pricing-controlled-study",
      "docTitle": "Does pricing model drive retention? A controlled look",
-     "source": "Halden Capital portfolio analytics (fictional)",
+     "source": "Halden Capital portfolio analytics",
      "heading": "Caveats",
      "text": "Our sample is small and skews toward companies above $10M in recurring revenue. Early-stage companies may see larger effects from pricing changes because their customer base is still forming."
     },
@@ -1637,7 +1637,7 @@
      "id": "ai-feature-pricing#2",
      "docId": "ai-feature-pricing",
      "docTitle": "Pricing AI Features Without Killing Margins",
-     "source": "Ledgerline SaaS Finance Review (fictional)",
+     "source": "Ledgerline SaaS Finance Review",
      "heading": "Bundling vs charging separately",
      "text": "Companies that bundled AI into existing plans at no extra charge saw adoption climb fastest but lost the most margin. Companies that charged a separate AI add-on protected margin but saw adoption of the add-on stall near 20% of accounts."
     },
@@ -1645,7 +1645,7 @@
      "id": "ai-feature-pricing#3",
      "docId": "ai-feature-pricing",
      "docTitle": "Pricing AI Features Without Killing Margins",
-     "source": "Ledgerline SaaS Finance Review (fictional)",
+     "source": "Ledgerline SaaS Finance Review",
      "heading": "Credits as the middle path",
      "text": "The most common approach in 2026 is AI credits: each plan includes a monthly allowance of AI actions, with paid top-ups beyond it. Credits keep the price simple for light users and make heavy users pay for what they consume. Credit-based plans held gross margin about 12 points higher than unlimited bundles in our sample."
     },
@@ -1653,13 +1653,13 @@
      "id": "ai-unit-economics#2",
      "docId": "ai-unit-economics",
      "docTitle": "AI Unit Economics in Practice",
-     "source": "Brightwire engineering notes (fictional)",
+     "source": "Brightwire engineering notes",
      "heading": "Techniques that moved the number",
      "text": "Prompt caching was the biggest single lever: reusing a stable system prompt and shared documents cut input cost by more than half for our chat features. Routing simple requests to a smaller model and reserving the largest model for hard tasks cut average cost per request by about 40%. Trimming retrieved context to the passages that matter reduced cost and improved answer quality at the same time."
     }
    ],
    "seq": 79,
-   "t": 8331
+   "t": 8442
   },
   {
    "type": "critique",
@@ -1731,19 +1731,19 @@
     }
    ],
    "seq": 80,
-   "t": 8331
+   "t": 8442
   },
   {
    "type": "agent.finished",
    "agent": "critic",
    "summary": "10/10 supported, 1 contradiction",
    "seq": 81,
-   "t": 8331
+   "t": 8442
   },
   {
    "type": "run.finished",
    "stats": {
-    "durationMs": 8331,
+    "durationMs": 8442,
     "llmCalls": 0,
     "toolCalls": 22,
     "passagesRead": 8,
@@ -1754,7 +1754,7 @@
     }
    },
    "seq": 82,
-   "t": 8331
+   "t": 8442
   }
  ]
 }

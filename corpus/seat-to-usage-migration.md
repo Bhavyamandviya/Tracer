@@ -1,6 +1,6 @@
 ---
 title: "We moved from seats to usage: a postmortem"
-source: Parcelbase engineering blog (fictional company)
+source: Parcelbase engineering blog
 published: 2025-11
 ---
 ## Why we switched

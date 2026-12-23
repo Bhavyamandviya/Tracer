@@ -1,6 +1,6 @@
 ---
 title: What Enterprise Buyers Want from SaaS Pricing
-source: Clearview Procurement Council survey (fictional)
+source: Brindlecourt Procurement Council survey
 published: 2026-03
 ---
 ## Predictability beats price

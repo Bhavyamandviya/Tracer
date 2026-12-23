@@ -1,6 +1,6 @@
 ---
 title: "The first 90 days: what predicts churn"
-source: Retainly customer data study (fictional)
+source: Retainly customer data study
 published: 2026-04
 ---
 ## Data
