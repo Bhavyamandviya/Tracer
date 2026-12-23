@@ -2,9 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Passage, PassageHit } from "./types";
 import { tokenize, truncate } from "./text";
+import { DATA_DIR } from "./datadir";
 
 // Corpus = seeded markdown files in /corpus plus documents users add at runtime
-// (stored in .data/corpus). Each paragraph becomes a passage with a stable id,
+// (stored in <data dir>/corpus). Each paragraph becomes a passage with a stable id,
 // which is what citations point at.
 
 export interface CorpusDoc {
@@ -18,7 +19,7 @@ export interface CorpusDoc {
 }
 
 const SEED_DIR = path.join(process.cwd(), "corpus");
-export const USER_DIR = path.join(process.cwd(), ".data", "corpus");
+export const USER_DIR = path.join(DATA_DIR, "corpus");
 
 function parseDoc(id: string, raw: string, userAdded: boolean): CorpusDoc {
   const meta: Record<string, string> = {};

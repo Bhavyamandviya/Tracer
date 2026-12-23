@@ -1,0 +1,1973 @@
+{
+ "id": "example-seat-to-usage",
+ "createdAt": "2026-12-23T17:23:00.059Z",
+ "events": [
+  {
+   "type": "run.started",
+   "question": "Should an early-stage B2B SaaS move from seat-based to usage-based pricing?",
+   "engine": "offline",
+   "seq": 0,
+   "t": 0
+  },
+  {
+   "type": "agent.started",
+   "agent": "planner",
+   "role": "planner",
+   "label": "Planner",
+   "detail": "Breaks the question into angles",
+   "seq": 1,
+   "t": 0
+  },
+  {
+   "type": "agent.thought",
+   "agent": "planner",
+   "text": "Splitting the question into four research angles: evidence, risks, practice and caveats.",
+   "seq": 2,
+   "t": 0
+  },
+  {
+   "type": "plan",
+   "subquestions": [
+    {
+     "id": "researcher-1",
+     "title": "Evidence & benchmarks",
+     "question": "What do benchmarks and measured data say?",
+     "queries": [
+      "early-stage B2B SaaS move seat-based usage-based pricing benchmark median average data"
+     ]
+    },
+    {
+     "id": "researcher-2",
+     "title": "Risks & failure modes",
+     "question": "What goes wrong, and what does it cost?",
+     "queries": [
+      "early-stage B2B SaaS move seat-based usage-based pricing risk harder surprise trade-off"
+     ]
+    },
+    {
+     "id": "researcher-3",
+     "title": "What works in practice",
+     "question": "Which approaches worked, and how were they rolled out?",
+     "queries": [
+      "early-stage B2B SaaS move seat-based usage-based pricing worked rollout guardrails practice"
+     ]
+    },
+    {
+     "id": "researcher-4",
+     "title": "Caveats & counter-evidence",
+     "question": "Where is the evidence disputed or dependent on context?",
+     "queries": [
+      "early-stage B2B SaaS move seat-based usage-based pricing controlled caveat mislead regardless"
+     ]
+    }
+   ],
+   "seq": 3,
+   "t": 1116
+  },
+  {
+   "type": "agent.finished",
+   "agent": "planner",
+   "summary": "4 sub-questions",
+   "seq": 4,
+   "t": 1116
+  },
+  {
+   "type": "agent.started",
+   "agent": "researcher-1",
+   "role": "researcher",
+   "label": "Evidence & benchmarks",
+   "detail": "What do benchmarks and measured data say?",
+   "seq": 5,
+   "t": 1116
+  },
+  {
+   "type": "agent.started",
+   "agent": "researcher-2",
+   "role": "researcher",
+   "label": "Risks & failure modes",
+   "detail": "What goes wrong, and what does it cost?",
+   "seq": 6,
+   "t": 1117
+  },
+  {
+   "type": "agent.started",
+   "agent": "researcher-3",
+   "role": "researcher",
+   "label": "What works in practice",
+   "detail": "Which approaches worked, and how were they rolled out?",
+   "seq": 7,
+   "t": 1117
+  },
+  {
+   "type": "agent.started",
+   "agent": "researcher-4",
+   "role": "researcher",
+   "label": "Caveats & counter-evidence",
+   "detail": "Where is the evidence disputed or dependent on context?",
+   "seq": 8,
+   "t": 1117
+  },
+  {
+   "type": "agent.thought",
+   "agent": "researcher-1",
+   "text": "Looking for evidence & benchmarks relevant to the question.",
+   "seq": 9,
+   "t": 1646
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-1",
+   "callId": "t1",
+   "tool": "search_corpus",
+   "input": {
+    "query": "early-stage B2B SaaS move seat-based usage-based pricing benchmark median average data"
+   },
+   "seq": 10,
+   "t": 1646
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-1",
+   "callId": "t1",
+   "summary": "6 passages, best: “Sample and method”",
+   "hits": [
+    {
+     "id": "usage-pricing-benchmarks#1",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Sample and method",
+     "score": 12.42,
+     "snippet": "This benchmark covers 412 B2B SaaS companies between $2M and $80M in annual recurring revenue. Companies were classified as usage-based when more than half of revenue moved with a consumption metric such as API calls, r…"
+    },
+    {
+     "id": "activation-benchmarks#4",
+     "docTitle": "Activation benchmarks for B2B SaaS",
+     "heading": "Templates and sample data",
+     "score": 11.12,
+     "snippet": "Starting new accounts with templates or sample data raised week-one activation by 9 points on average. The effect was largest for analytics and reporting tools, where an empty dashboard gives no sense of the product."
+    },
+    {
+     "id": "usage-pricing-benchmarks#2",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Retention and expansion",
+     "score": 10.48,
+     "snippet": "Usage-based companies in the sample reported a median net revenue retention of 121%, compared with 110% for seat-based peers. Most of the gap came from expansion rather than lower churn: usage-based customers expanded w…"
+    },
+    {
+     "id": "pricing-controlled-study#1",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "heading": "The headline numbers mislead",
+     "score": 9.91,
+     "snippet": "Benchmarks often show that usage-based companies retain revenue better. When we controlled for company size, sales motion and customer segment across 96 portfolio companies, the effect mostly disappeared. Usage-based co…"
+    },
+    {
+     "id": "usage-pricing-benchmarks#3",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Revenue volatility",
+     "score": 9.15,
+     "snippet": "The trade-off is predictability. Monthly revenue for usage-based companies varied 2.4 times more than for seat-based companies, and finance teams reported that forecasting error doubled in the first year after adopting…"
+    },
+    {
+     "id": "pricing-controlled-study#4",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "heading": "Caveats",
+     "score": 8.92,
+     "snippet": "Our sample is small and skews toward companies above $10M in recurring revenue. Early-stage companies may see larger effects from pricing changes because their customer base is still forming."
+    }
+   ],
+   "seq": 11,
+   "t": 1651
+  },
+  {
+   "type": "agent.thought",
+   "agent": "researcher-2",
+   "text": "Looking for risks & failure modes relevant to the question.",
+   "seq": 12,
+   "t": 1864
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-2",
+   "callId": "t2",
+   "tool": "search_corpus",
+   "input": {
+    "query": "early-stage B2B SaaS move seat-based usage-based pricing risk harder surprise trade-off"
+   },
+   "seq": 13,
+   "t": 1864
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-2",
+   "callId": "t2",
+   "summary": "6 passages, best: “Revenue volatility”",
+   "hits": [
+    {
+     "id": "usage-pricing-benchmarks#3",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Revenue volatility",
+     "score": 11.08,
+     "snippet": "The trade-off is predictability. Monthly revenue for usage-based companies varied 2.4 times more than for seat-based companies, and finance teams reported that forecasting error doubled in the first year after adopting…"
+    },
+    {
+     "id": "usage-pricing-benchmarks#1",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Sample and method",
+     "score": 10.11,
+     "snippet": "This benchmark covers 412 B2B SaaS companies between $2M and $80M in annual recurring revenue. Companies were classified as usage-based when more than half of revenue moved with a consumption metric such as API calls, r…"
+    },
+    {
+     "id": "developer-tool-pricing-survey#4",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Usage-based pricing and predictability",
+     "score": 9.61,
+     "snippet": "Sixty-four percent of engineering leaders preferred usage-based pricing for infrastructure tools, but 71% wanted a spending cap or alert. Surprise bills were the most common reason for switching vendors in the past year."
+    },
+    {
+     "id": "pricing-controlled-study#4",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "heading": "Caveats",
+     "score": 8.92,
+     "snippet": "Our sample is small and skews toward companies above $10M in recurring revenue. Early-stage companies may see larger effects from pricing changes because their customer base is still forming."
+    },
+    {
+     "id": "seat-to-usage-migration#3",
+     "docTitle": "We moved from seats to usage: a postmortem",
+     "heading": "What hurt",
+     "score": 8.48,
+     "snippet": "The migration was harder than we planned. Three of our ten largest customers asked for a cap on their monthly bill within the first month, and one churned after a surprise invoice during the holiday peak. Our support qu…"
+    },
+    {
+     "id": "expansion-revenue-study#2",
+     "docTitle": "Where expansion revenue comes from",
+     "heading": "Seats, usage and upgrades",
+     "score": 7.61,
+     "snippet": "Expansion came from three sources in roughly equal measure for hybrid-priced products: added seats, usage above the plan allowance, and upgrades to a higher tier. Pure seat-based products leaned on seats for over 70% of…"
+    }
+   ],
+   "seq": 14,
+   "t": 1865
+  },
+  {
+   "type": "agent.thought",
+   "agent": "researcher-3",
+   "text": "Looking for what works in practice relevant to the question.",
+   "seq": 15,
+   "t": 2081
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-3",
+   "callId": "t3",
+   "tool": "search_corpus",
+   "input": {
+    "query": "early-stage B2B SaaS move seat-based usage-based pricing worked rollout guardrails practice"
+   },
+   "seq": 16,
+   "t": 2081
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-3",
+   "callId": "t3",
+   "summary": "6 passages, best: “Sample and method”",
+   "hits": [
+    {
+     "id": "usage-pricing-benchmarks#1",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Sample and method",
+     "score": 10.11,
+     "snippet": "This benchmark covers 412 B2B SaaS companies between $2M and $80M in annual recurring revenue. Companies were classified as usage-based when more than half of revenue moved with a consumption metric such as API calls, r…"
+    },
+    {
+     "id": "pricing-controlled-study#4",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "heading": "Caveats",
+     "score": 8.92,
+     "snippet": "Our sample is small and skews toward companies above $10M in recurring revenue. Early-stage companies may see larger effects from pricing changes because their customer base is still forming."
+    },
+    {
+     "id": "ai-unit-economics#4",
+     "docTitle": "AI Unit Economics in Practice",
+     "heading": "Guardrails",
+     "score": 8.4,
+     "snippet": "Every AI feature should have a per-account budget, rate limits, and an alert when an account's cost exceeds what its plan earns. One runaway integration can erase a month of margin."
+    },
+    {
+     "id": "hybrid-pricing-playbook#1",
+     "docTitle": "The Hybrid Pricing Playbook",
+     "heading": "Why hybrid models are winning",
+     "score": 7.8,
+     "snippet": "Pure usage pricing scares buyers and pure seat pricing caps expansion. Most SaaS companies that changed pricing in the last two years landed on a hybrid: a recurring platform fee plus a usage component. In our client wo…"
+    },
+    {
+     "id": "expansion-revenue-study#2",
+     "docTitle": "Where expansion revenue comes from",
+     "heading": "Seats, usage and upgrades",
+     "score": 7.61,
+     "snippet": "Expansion came from three sources in roughly equal measure for hybrid-priced products: added seats, usage above the plan allowance, and upgrades to a higher tier. Pure seat-based products leaned on seats for over 70% of…"
+    },
+    {
+     "id": "hybrid-pricing-playbook#3",
+     "docTitle": "The Hybrid Pricing Playbook",
+     "heading": "Guardrails",
+     "score": 7.58,
+     "snippet": "Every usage component needs three guardrails before launch: a real-time usage dashboard, spend alerts at 50%, 80% and 100% of a customer-defined budget, and a hard cap option. Companies that launched without spend alert…"
+    }
+   ],
+   "seq": 17,
+   "t": 2082
+  },
+  {
+   "type": "agent.thought",
+   "agent": "researcher-4",
+   "text": "Looking for caveats & counter-evidence relevant to the question.",
+   "seq": 18,
+   "t": 2299
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-4",
+   "callId": "t4",
+   "tool": "search_corpus",
+   "input": {
+    "query": "early-stage B2B SaaS move seat-based usage-based pricing controlled caveat mislead regardless"
+   },
+   "seq": 19,
+   "t": 2299
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-4",
+   "callId": "t4",
+   "summary": "6 passages, best: “Caveats”",
+   "hits": [
+    {
+     "id": "pricing-controlled-study#4",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "heading": "Caveats",
+     "score": 17.5,
+     "snippet": "Our sample is small and skews toward companies above $10M in recurring revenue. Early-stage companies may see larger effects from pricing changes because their customer base is still forming."
+    },
+    {
+     "id": "pricing-controlled-study#1",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "heading": "The headline numbers mislead",
+     "score": 14.55,
+     "snippet": "Benchmarks often show that usage-based companies retain revenue better. When we controlled for company size, sales motion and customer segment across 96 portfolio companies, the effect mostly disappeared. Usage-based co…"
+    },
+    {
+     "id": "usage-pricing-benchmarks#1",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Sample and method",
+     "score": 10.11,
+     "snippet": "This benchmark covers 412 B2B SaaS companies between $2M and $80M in annual recurring revenue. Companies were classified as usage-based when more than half of revenue moved with a consumption metric such as API calls, r…"
+    },
+    {
+     "id": "expansion-revenue-study#2",
+     "docTitle": "Where expansion revenue comes from",
+     "heading": "Seats, usage and upgrades",
+     "score": 7.61,
+     "snippet": "Expansion came from three sources in roughly equal measure for hybrid-priced products: added seats, usage above the plan allowance, and upgrades to a higher tier. Pure seat-based products leaned on seats for over 70% of…"
+    },
+    {
+     "id": "usage-pricing-benchmarks#3",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Revenue volatility",
+     "score": 7.58,
+     "snippet": "The trade-off is predictability. Monthly revenue for usage-based companies varied 2.4 times more than for seat-based companies, and finance teams reported that forecasting error doubled in the first year after adopting…"
+    },
+    {
+     "id": "pricing-controlled-study#2",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "heading": "What actually explained retention",
+     "score": 7.49,
+     "snippet": "The variables that predicted net revenue retention were customer segment and product depth. Companies selling to enterprises retained revenue better under every pricing model, and products with three or more integrated…"
+    }
+   ],
+   "seq": 20,
+   "t": 2300
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-1",
+   "callId": "t5",
+   "tool": "search_corpus",
+   "input": {
+    "query": "early-stage B2B SaaS move seat-based usage-based pricing Sample and method"
+   },
+   "seq": 21,
+   "t": 2315
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-1",
+   "callId": "t5",
+   "summary": "6 passages, best: “Sample and method”",
+   "hits": [
+    {
+     "id": "usage-pricing-benchmarks#1",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Sample and method",
+     "score": 18.1,
+     "snippet": "This benchmark covers 412 B2B SaaS companies between $2M and $80M in annual recurring revenue. Companies were classified as usage-based when more than half of revenue moved with a consumption metric such as API calls, r…"
+    },
+    {
+     "id": "pricing-controlled-study#4",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "heading": "Caveats",
+     "score": 11.23,
+     "snippet": "Our sample is small and skews toward companies above $10M in recurring revenue. Early-stage companies may see larger effects from pricing changes because their customer base is still forming."
+    },
+    {
+     "id": "usage-pricing-benchmarks#2",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Retention and expansion",
+     "score": 8.92,
+     "snippet": "Usage-based companies in the sample reported a median net revenue retention of 121%, compared with 110% for seat-based peers. Most of the gap came from expansion rather than lower churn: usage-based customers expanded w…"
+    },
+    {
+     "id": "pricing-controlled-study#1",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "heading": "The headline numbers mislead",
+     "score": 8.35,
+     "snippet": "Benchmarks often show that usage-based companies retain revenue better. When we controlled for company size, sales motion and customer segment across 96 portfolio companies, the effect mostly disappeared. Usage-based co…"
+    },
+    {
+     "id": "expansion-revenue-study#2",
+     "docTitle": "Where expansion revenue comes from",
+     "heading": "Seats, usage and upgrades",
+     "score": 7.61,
+     "snippet": "Expansion came from three sources in roughly equal measure for hybrid-priced products: added seats, usage above the plan allowance, and upgrades to a higher tier. Pure seat-based products leaned on seats for over 70% of…"
+    },
+    {
+     "id": "usage-pricing-benchmarks#3",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Revenue volatility",
+     "score": 7.58,
+     "snippet": "The trade-off is predictability. Monthly revenue for usage-based companies varied 2.4 times more than for seat-based companies, and finance teams reported that forecasting error doubled in the first year after adopting…"
+    }
+   ],
+   "seq": 22,
+   "t": 2315
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-2",
+   "callId": "t6",
+   "tool": "search_corpus",
+   "input": {
+    "query": "early-stage B2B SaaS move seat-based usage-based pricing Revenue volatility"
+   },
+   "seq": 23,
+   "t": 2519
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-2",
+   "callId": "t6",
+   "summary": "6 passages, best: “Revenue volatility”",
+   "hits": [
+    {
+     "id": "usage-pricing-benchmarks#3",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Revenue volatility",
+     "score": 15.1,
+     "snippet": "The trade-off is predictability. Monthly revenue for usage-based companies varied 2.4 times more than for seat-based companies, and finance teams reported that forecasting error doubled in the first year after adopting…"
+    },
+    {
+     "id": "usage-pricing-benchmarks#1",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Sample and method",
+     "score": 12.23,
+     "snippet": "This benchmark covers 412 B2B SaaS companies between $2M and $80M in annual recurring revenue. Companies were classified as usage-based when more than half of revenue moved with a consumption metric such as API calls, r…"
+    },
+    {
+     "id": "pricing-controlled-study#4",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "heading": "Caveats",
+     "score": 10.64,
+     "snippet": "Our sample is small and skews toward companies above $10M in recurring revenue. Early-stage companies may see larger effects from pricing changes because their customer base is still forming."
+    },
+    {
+     "id": "expansion-revenue-study#2",
+     "docTitle": "Where expansion revenue comes from",
+     "heading": "Seats, usage and upgrades",
+     "score": 9.13,
+     "snippet": "Expansion came from three sources in roughly equal measure for hybrid-priced products: added seats, usage above the plan allowance, and upgrades to a higher tier. Pure seat-based products leaned on seats for over 70% of…"
+    },
+    {
+     "id": "seat-to-usage-migration#4",
+     "docTitle": "We moved from seats to usage: a postmortem",
+     "heading": "What we would do again",
+     "score": 8.95,
+     "snippet": "We would move to usage again, but as a hybrid: a platform fee that covers a baseline volume, then a per-shipment rate above it. The platform fee kept revenue predictable, and grandfathering existing customers for one re…"
+    },
+    {
+     "id": "pricing-controlled-study#1",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "heading": "The headline numbers mislead",
+     "score": 8.54,
+     "snippet": "Benchmarks often show that usage-based companies retain revenue better. When we controlled for company size, sales motion and customer segment across 96 portfolio companies, the effect mostly disappeared. Usage-based co…"
+    }
+   ],
+   "seq": 24,
+   "t": 2520
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-3",
+   "callId": "t7",
+   "tool": "search_corpus",
+   "input": {
+    "query": "early-stage B2B SaaS move seat-based usage-based pricing Sample and method"
+   },
+   "seq": 25,
+   "t": 2736
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-3",
+   "callId": "t7",
+   "summary": "6 passages, best: “Sample and method”",
+   "hits": [
+    {
+     "id": "usage-pricing-benchmarks#1",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Sample and method",
+     "score": 18.1,
+     "snippet": "This benchmark covers 412 B2B SaaS companies between $2M and $80M in annual recurring revenue. Companies were classified as usage-based when more than half of revenue moved with a consumption metric such as API calls, r…"
+    },
+    {
+     "id": "pricing-controlled-study#4",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "heading": "Caveats",
+     "score": 11.23,
+     "snippet": "Our sample is small and skews toward companies above $10M in recurring revenue. Early-stage companies may see larger effects from pricing changes because their customer base is still forming."
+    },
+    {
+     "id": "usage-pricing-benchmarks#2",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Retention and expansion",
+     "score": 8.92,
+     "snippet": "Usage-based companies in the sample reported a median net revenue retention of 121%, compared with 110% for seat-based peers. Most of the gap came from expansion rather than lower churn: usage-based customers expanded w…"
+    },
+    {
+     "id": "pricing-controlled-study#1",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "heading": "The headline numbers mislead",
+     "score": 8.35,
+     "snippet": "Benchmarks often show that usage-based companies retain revenue better. When we controlled for company size, sales motion and customer segment across 96 portfolio companies, the effect mostly disappeared. Usage-based co…"
+    },
+    {
+     "id": "expansion-revenue-study#2",
+     "docTitle": "Where expansion revenue comes from",
+     "heading": "Seats, usage and upgrades",
+     "score": 7.61,
+     "snippet": "Expansion came from three sources in roughly equal measure for hybrid-priced products: added seats, usage above the plan allowance, and upgrades to a higher tier. Pure seat-based products leaned on seats for over 70% of…"
+    },
+    {
+     "id": "usage-pricing-benchmarks#3",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Revenue volatility",
+     "score": 7.58,
+     "snippet": "The trade-off is predictability. Monthly revenue for usage-based companies varied 2.4 times more than for seat-based companies, and finance teams reported that forecasting error doubled in the first year after adopting…"
+    }
+   ],
+   "seq": 26,
+   "t": 2737
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-1",
+   "callId": "t8",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "usage-pricing-benchmarks#1"
+   },
+   "seq": 27,
+   "t": 2925
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-1",
+   "callId": "t8",
+   "summary": "Usage-Based Pricing Benchmarks 2026 › Sample and method (46 words)",
+   "hits": [
+    {
+     "id": "usage-pricing-benchmarks#1",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Sample and method",
+     "score": 1,
+     "snippet": "This benchmark covers 412 B2B SaaS companies between $2M and $80M in annual recurring revenue. Companies were classified as usage-based when more than half of revenue moved with a consumption metric such as API calls, r…"
+    }
+   ],
+   "seq": 28,
+   "t": 2925
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-4",
+   "callId": "t9",
+   "tool": "search_corpus",
+   "input": {
+    "query": "early-stage B2B SaaS move seat-based usage-based pricing Caveats"
+   },
+   "seq": 29,
+   "t": 2956
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-4",
+   "callId": "t9",
+   "summary": "6 passages, best: “Caveats”",
+   "hits": [
+    {
+     "id": "pricing-controlled-study#4",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "heading": "Caveats",
+     "score": 14.7,
+     "snippet": "Our sample is small and skews toward companies above $10M in recurring revenue. Early-stage companies may see larger effects from pricing changes because their customer base is still forming."
+    },
+    {
+     "id": "usage-pricing-benchmarks#1",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Sample and method",
+     "score": 10.11,
+     "snippet": "This benchmark covers 412 B2B SaaS companies between $2M and $80M in annual recurring revenue. Companies were classified as usage-based when more than half of revenue moved with a consumption metric such as API calls, r…"
+    },
+    {
+     "id": "expansion-revenue-study#2",
+     "docTitle": "Where expansion revenue comes from",
+     "heading": "Seats, usage and upgrades",
+     "score": 7.61,
+     "snippet": "Expansion came from three sources in roughly equal measure for hybrid-priced products: added seats, usage above the plan allowance, and upgrades to a higher tier. Pure seat-based products leaned on seats for over 70% of…"
+    },
+    {
+     "id": "usage-pricing-benchmarks#3",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Revenue volatility",
+     "score": 7.58,
+     "snippet": "The trade-off is predictability. Monthly revenue for usage-based companies varied 2.4 times more than for seat-based companies, and finance teams reported that forecasting error doubled in the first year after adopting…"
+    },
+    {
+     "id": "seat-to-usage-migration#4",
+     "docTitle": "We moved from seats to usage: a postmortem",
+     "heading": "What we would do again",
+     "score": 7.17,
+     "snippet": "We would move to usage again, but as a hybrid: a platform fee that covers a baseline volume, then a per-shipment rate above it. The platform fee kept revenue predictable, and grandfathering existing customers for one re…"
+    },
+    {
+     "id": "usage-pricing-benchmarks#2",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Retention and expansion",
+     "score": 7.14,
+     "snippet": "Usage-based companies in the sample reported a median net revenue retention of 121%, compared with 110% for seat-based peers. Most of the gap came from expansion rather than lower churn: usage-based customers expanded w…"
+    }
+   ],
+   "seq": 30,
+   "t": 2957
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-2",
+   "callId": "t10",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "usage-pricing-benchmarks#3"
+   },
+   "seq": 31,
+   "t": 3126
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-2",
+   "callId": "t10",
+   "summary": "Usage-Based Pricing Benchmarks 2026 › Revenue volatility (50 words)",
+   "hits": [
+    {
+     "id": "usage-pricing-benchmarks#3",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Revenue volatility",
+     "score": 1,
+     "snippet": "The trade-off is predictability. Monthly revenue for usage-based companies varied 2.4 times more than for seat-based companies, and finance teams reported that forecasting error doubled in the first year after adopting…"
+    }
+   ],
+   "seq": 32,
+   "t": 3127
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-3",
+   "callId": "t11",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "ai-unit-economics#4"
+   },
+   "seq": 33,
+   "t": 3346
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-3",
+   "callId": "t11",
+   "summary": "AI Unit Economics in Practice › Guardrails (31 words)",
+   "hits": [
+    {
+     "id": "ai-unit-economics#4",
+     "docTitle": "AI Unit Economics in Practice",
+     "heading": "Guardrails",
+     "score": 1,
+     "snippet": "Every AI feature should have a per-account budget, rate limits, and an alert when an account's cost exceeds what its plan earns. One runaway integration can erase a month of margin."
+    }
+   ],
+   "seq": 34,
+   "t": 3346
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-1",
+   "callId": "t12",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "pricing-controlled-study#4"
+   },
+   "seq": 35,
+   "t": 3377
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-1",
+   "callId": "t12",
+   "summary": "Does pricing model drive retention? A controlled look › Caveats (29 words)",
+   "hits": [
+    {
+     "id": "pricing-controlled-study#4",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "heading": "Caveats",
+     "score": 1,
+     "snippet": "Our sample is small and skews toward companies above $10M in recurring revenue. Early-stage companies may see larger effects from pricing changes because their customer base is still forming."
+    }
+   ],
+   "seq": 36,
+   "t": 3378
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-4",
+   "callId": "t13",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "pricing-controlled-study#2"
+   },
+   "seq": 37,
+   "t": 3564
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-4",
+   "callId": "t13",
+   "summary": "Does pricing model drive retention? A controlled look › What actually explained retention (60 words)",
+   "hits": [
+    {
+     "id": "pricing-controlled-study#2",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "heading": "What actually explained retention",
+     "score": 1,
+     "snippet": "The variables that predicted net revenue retention were customer segment and product depth. Companies selling to enterprises retained revenue better under every pricing model, and products with three or more integrated…"
+    }
+   ],
+   "seq": 38,
+   "t": 3565
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-2",
+   "callId": "t14",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "expansion-revenue-study#2"
+   },
+   "seq": 39,
+   "t": 3580
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-2",
+   "callId": "t14",
+   "summary": "Where expansion revenue comes from › Seats, usage and upgrades (43 words)",
+   "hits": [
+    {
+     "id": "expansion-revenue-study#2",
+     "docTitle": "Where expansion revenue comes from",
+     "heading": "Seats, usage and upgrades",
+     "score": 1,
+     "snippet": "Expansion came from three sources in roughly equal measure for hybrid-priced products: added seats, usage above the plan allowance, and upgrades to a higher tier. Pure seat-based products leaned on seats for over 70% of…"
+    }
+   ],
+   "seq": 40,
+   "t": 3581
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-3",
+   "callId": "t15",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "pricing-controlled-study#1"
+   },
+   "seq": 41,
+   "t": 3799
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-3",
+   "callId": "t15",
+   "summary": "Does pricing model drive retention? A controlled look › The headline numbers mislead (48 words)",
+   "hits": [
+    {
+     "id": "pricing-controlled-study#1",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "heading": "The headline numbers mislead",
+     "score": 1,
+     "snippet": "Benchmarks often show that usage-based companies retain revenue better. When we controlled for company size, sales motion and customer segment across 96 portfolio companies, the effect mostly disappeared. Usage-based co…"
+    }
+   ],
+   "seq": 42,
+   "t": 3799
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-1",
+   "callId": "t16",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "usage-pricing-benchmarks#2"
+   },
+   "seq": 43,
+   "t": 3831
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-1",
+   "callId": "t16",
+   "summary": "Usage-Based Pricing Benchmarks 2026 › Retention and expansion (57 words)",
+   "hits": [
+    {
+     "id": "usage-pricing-benchmarks#2",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Retention and expansion",
+     "score": 1,
+     "snippet": "Usage-based companies in the sample reported a median net revenue retention of 121%, compared with 110% for seat-based peers. Most of the gap came from expansion rather than lower churn: usage-based customers expanded w…"
+    }
+   ],
+   "seq": 44,
+   "t": 3831
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-4",
+   "callId": "t17",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "seat-to-usage-migration#4"
+   },
+   "seq": 45,
+   "t": 4016
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-4",
+   "callId": "t17",
+   "summary": "We moved from seats to usage: a postmortem › What we would do again (43 words)",
+   "hits": [
+    {
+     "id": "seat-to-usage-migration#4",
+     "docTitle": "We moved from seats to usage: a postmortem",
+     "heading": "What we would do again",
+     "score": 1,
+     "snippet": "We would move to usage again, but as a hybrid: a platform fee that covers a baseline volume, then a per-shipment rate above it. The platform fee kept revenue predictable, and grandfathering existing customers for one re…"
+    }
+   ],
+   "seq": 46,
+   "t": 4017
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-2",
+   "callId": "t18",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "developer-tool-pricing-survey#4"
+   },
+   "seq": 47,
+   "t": 4046
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-2",
+   "callId": "t18",
+   "summary": "Developer tool pricing survey 2026 › Usage-based pricing and predictability (33 words)",
+   "hits": [
+    {
+     "id": "developer-tool-pricing-survey#4",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Usage-based pricing and predictability",
+     "score": 1,
+     "snippet": "Sixty-four percent of engineering leaders preferred usage-based pricing for infrastructure tools, but 71% wanted a spending cap or alert. Surprise bills were the most common reason for switching vendors in the past year."
+    }
+   ],
+   "seq": 48,
+   "t": 4047
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-3",
+   "callId": "t19",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "hybrid-pricing-playbook#1"
+   },
+   "seq": 49,
+   "t": 4250
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-3",
+   "callId": "t19",
+   "summary": "The Hybrid Pricing Playbook › Why hybrid models are winning (49 words)",
+   "hits": [
+    {
+     "id": "hybrid-pricing-playbook#1",
+     "docTitle": "The Hybrid Pricing Playbook",
+     "heading": "Why hybrid models are winning",
+     "score": 1,
+     "snippet": "Pure usage pricing scares buyers and pure seat pricing caps expansion. Most SaaS companies that changed pricing in the last two years landed on a hybrid: a recurring platform fee plus a usage component. In our client wo…"
+    }
+   ],
+   "seq": 50,
+   "t": 4250
+  },
+  {
+   "type": "agent.thought",
+   "agent": "researcher-1",
+   "text": "Kept 3 findings from 3 passages read.",
+   "seq": 51,
+   "t": 4282
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-4",
+   "callId": "t20",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "pricing-controlled-study#4"
+   },
+   "seq": 52,
+   "t": 4469
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-4",
+   "callId": "t20",
+   "summary": "Does pricing model drive retention? A controlled look › Caveats (29 words)",
+   "hits": [
+    {
+     "id": "pricing-controlled-study#4",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "heading": "Caveats",
+     "score": 1,
+     "snippet": "Our sample is small and skews toward companies above $10M in recurring revenue. Early-stage companies may see larger effects from pricing changes because their customer base is still forming."
+    }
+   ],
+   "seq": 53,
+   "t": 4470
+  },
+  {
+   "type": "agent.thought",
+   "agent": "researcher-2",
+   "text": "Kept 3 findings from 3 passages read.",
+   "seq": 54,
+   "t": 4500
+  },
+  {
+   "type": "findings",
+   "agent": "researcher-1",
+   "findings": [
+    {
+     "claim": "Usage-based companies in the sample reported a median net revenue retention of 121%, compared with 110% for seat-based peers.",
+     "citation": {
+      "passageId": "usage-pricing-benchmarks#2",
+      "quote": "Usage-based companies in the sample reported a median net revenue retention of 121%, compared with 110% for seat-based peers."
+     }
+    },
+    {
+     "claim": "This benchmark covers 412 B2B SaaS companies between $2M and $80M in annual recurring revenue.",
+     "citation": {
+      "passageId": "usage-pricing-benchmarks#1",
+      "quote": "This benchmark covers 412 B2B SaaS companies between $2M and $80M in annual recurring revenue."
+     }
+    },
+    {
+     "claim": "Early-stage companies may see larger effects from pricing changes because their customer base is still forming.",
+     "citation": {
+      "passageId": "pricing-controlled-study#4",
+      "quote": "Early-stage companies may see larger effects from pricing changes because their customer base is still forming."
+     }
+    }
+   ],
+   "seq": 55,
+   "t": 4594
+  },
+  {
+   "type": "agent.finished",
+   "agent": "researcher-1",
+   "summary": "3 findings",
+   "seq": 56,
+   "t": 4594
+  },
+  {
+   "type": "agent.thought",
+   "agent": "researcher-3",
+   "text": "Kept 2 findings from 3 passages read.",
+   "seq": 57,
+   "t": 4703
+  },
+  {
+   "type": "findings",
+   "agent": "researcher-2",
+   "findings": [
+    {
+     "claim": "Monthly revenue for usage-based companies varied 2.4 times more than for seat-based companies, and finance teams reported that forecasting error doubled in the first year after adopting a consumption metric.",
+     "citation": {
+      "passageId": "usage-pricing-benchmarks#3",
+      "quote": "Monthly revenue for usage-based companies varied 2.4 times more than for seat-based companies, and finance teams reported that forecasting error doubled in the first year after adopting a consumption metric."
+     }
+    },
+    {
+     "claim": "Expansion came from three sources in roughly equal measure for hybrid-priced products: added seats, usage above the plan allowance, and upgrades to a higher tier.",
+     "citation": {
+      "passageId": "expansion-revenue-study#2",
+      "quote": "Expansion came from three sources in roughly equal measure for hybrid-priced products: added seats, usage above the plan allowance, and upgrades to a higher tier."
+     }
+    },
+    {
+     "claim": "Sixty-four percent of engineering leaders preferred usage-based pricing for infrastructure tools, but 71% wanted a spending cap or alert.",
+     "citation": {
+      "passageId": "developer-tool-pricing-survey#4",
+      "quote": "Sixty-four percent of engineering leaders preferred usage-based pricing for infrastructure tools, but 71% wanted a spending cap or alert."
+     }
+    }
+   ],
+   "seq": 58,
+   "t": 4814
+  },
+  {
+   "type": "agent.finished",
+   "agent": "researcher-2",
+   "summary": "3 findings",
+   "seq": 59,
+   "t": 4814
+  },
+  {
+   "type": "agent.thought",
+   "agent": "researcher-4",
+   "text": "Kept 3 findings from 3 passages read.",
+   "seq": 60,
+   "t": 4921
+  },
+  {
+   "type": "findings",
+   "agent": "researcher-3",
+   "findings": [
+    {
+     "claim": "Usage-based companies in our sample showed a median net revenue retention of 108%, within two points of comparable seat-based companies.",
+     "citation": {
+      "passageId": "pricing-controlled-study#1",
+      "quote": "Usage-based companies in our sample showed a median net revenue retention of 108%, within two points of comparable seat-based companies."
+     }
+    },
+    {
+     "claim": "Pure usage pricing scares buyers and pure seat pricing caps expansion.",
+     "citation": {
+      "passageId": "hybrid-pricing-playbook#1",
+      "quote": "Pure usage pricing scares buyers and pure seat pricing caps expansion."
+     }
+    }
+   ],
+   "seq": 61,
+   "t": 5016
+  },
+  {
+   "type": "agent.finished",
+   "agent": "researcher-3",
+   "summary": "2 findings",
+   "seq": 62,
+   "t": 5016
+  },
+  {
+   "type": "findings",
+   "agent": "researcher-4",
+   "findings": [
+    {
+     "claim": "Early-stage companies may see larger effects from pricing changes because their customer base is still forming.",
+     "citation": {
+      "passageId": "pricing-controlled-study#4",
+      "quote": "Early-stage companies may see larger effects from pricing changes because their customer base is still forming."
+     }
+    },
+    {
+     "claim": "Usage pricing looked better in raw benchmarks largely because infrastructure and API companies, which already expand well, tend to choose it.",
+     "citation": {
+      "passageId": "pricing-controlled-study#2",
+      "quote": "Usage pricing looked better in raw benchmarks largely because infrastructure and API companies, which already expand well, tend to choose it."
+     }
+    },
+    {
+     "claim": "We would move to usage again, but as a hybrid: a platform fee that covers a baseline volume, then a per-shipment rate above it.",
+     "citation": {
+      "passageId": "seat-to-usage-migration#4",
+      "quote": "We would move to usage again, but as a hybrid: a platform fee that covers a baseline volume, then a per-shipment rate above it."
+     }
+    }
+   ],
+   "seq": 63,
+   "t": 5236
+  },
+  {
+   "type": "agent.finished",
+   "agent": "researcher-4",
+   "summary": "3 findings",
+   "seq": 64,
+   "t": 5236
+  },
+  {
+   "type": "agent.started",
+   "agent": "writer",
+   "role": "writer",
+   "label": "Writer",
+   "detail": "Synthesizes a cited brief",
+   "seq": 65,
+   "t": 5237
+  },
+  {
+   "type": "agent.thought",
+   "agent": "writer",
+   "text": "Grouping findings by research angle and picking the strongest for the summary.",
+   "seq": 66,
+   "t": 5237
+  },
+  {
+   "type": "sources",
+   "passages": [
+    {
+     "id": "usage-pricing-benchmarks#2",
+     "docId": "usage-pricing-benchmarks",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "source": "Meterline Research (fictional)",
+     "heading": "Retention and expansion",
+     "text": "Usage-based companies in the sample reported a median net revenue retention of 121%, compared with 110% for seat-based peers. Most of the gap came from expansion rather than lower churn: usage-based customers expanded without a sales conversation because spend rose as adoption rose. Gross logo churn was nearly identical across both groups at roughly 11% per year."
+    },
+    {
+     "id": "usage-pricing-benchmarks#3",
+     "docId": "usage-pricing-benchmarks",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "source": "Meterline Research (fictional)",
+     "heading": "Revenue volatility",
+     "text": "The trade-off is predictability. Monthly revenue for usage-based companies varied 2.4 times more than for seat-based companies, and finance teams reported that forecasting error doubled in the first year after adopting a consumption metric. Companies that paired usage pricing with a minimum annual commitment cut forecasting error by about half."
+    },
+    {
+     "id": "pricing-controlled-study#1",
+     "docId": "pricing-controlled-study",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "source": "Halden Capital portfolio analytics (fictional)",
+     "heading": "The headline numbers mislead",
+     "text": "Benchmarks often show that usage-based companies retain revenue better. When we controlled for company size, sales motion and customer segment across 96 portfolio companies, the effect mostly disappeared. Usage-based companies in our sample showed a median net revenue retention of 108%, within two points of comparable seat-based companies."
+    },
+    {
+     "id": "usage-pricing-benchmarks#1",
+     "docId": "usage-pricing-benchmarks",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "source": "Meterline Research (fictional)",
+     "heading": "Sample and method",
+     "text": "This benchmark covers 412 B2B SaaS companies between $2M and $80M in annual recurring revenue. Companies were classified as usage-based when more than half of revenue moved with a consumption metric such as API calls, records processed, or compute minutes. Seat-based companies charged primarily per user."
+    },
+    {
+     "id": "pricing-controlled-study#4",
+     "docId": "pricing-controlled-study",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "source": "Halden Capital portfolio analytics (fictional)",
+     "heading": "Caveats",
+     "text": "Our sample is small and skews toward companies above $10M in recurring revenue. Early-stage companies may see larger effects from pricing changes because their customer base is still forming."
+    },
+    {
+     "id": "expansion-revenue-study#2",
+     "docId": "expansion-revenue-study",
+     "docTitle": "Where expansion revenue comes from",
+     "source": "Ledgerline SaaS Finance Review (fictional)",
+     "heading": "Seats, usage and upgrades",
+     "text": "Expansion came from three sources in roughly equal measure for hybrid-priced products: added seats, usage above the plan allowance, and upgrades to a higher tier. Pure seat-based products leaned on seats for over 70% of expansion, which tied their growth to customer headcount."
+    },
+    {
+     "id": "developer-tool-pricing-survey#4",
+     "docId": "developer-tool-pricing-survey",
+     "docTitle": "Developer tool pricing survey 2026",
+     "source": "Stackwise Developer Economics (fictional)",
+     "heading": "Usage-based pricing and predictability",
+     "text": "Sixty-four percent of engineering leaders preferred usage-based pricing for infrastructure tools, but 71% wanted a spending cap or alert. Surprise bills were the most common reason for switching vendors in the past year."
+    },
+    {
+     "id": "hybrid-pricing-playbook#1",
+     "docId": "hybrid-pricing-playbook",
+     "docTitle": "The Hybrid Pricing Playbook",
+     "source": "Tollgate Pricing Studio newsletter (fictional)",
+     "heading": "Why hybrid models are winning",
+     "text": "Pure usage pricing scares buyers and pure seat pricing caps expansion. Most SaaS companies that changed pricing in the last two years landed on a hybrid: a recurring platform fee plus a usage component. In our client work, 7 out of 10 pricing redesigns ended in a hybrid model."
+    },
+    {
+     "id": "pricing-controlled-study#2",
+     "docId": "pricing-controlled-study",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "source": "Halden Capital portfolio analytics (fictional)",
+     "heading": "What actually explained retention",
+     "text": "The variables that predicted net revenue retention were customer segment and product depth. Companies selling to enterprises retained revenue better under every pricing model, and products with three or more integrated workflows expanded faster regardless of how they charged. Usage pricing looked better in raw benchmarks largely because infrastructure and API companies, which already expand well, tend to choose it."
+    },
+    {
+     "id": "seat-to-usage-migration#4",
+     "docId": "seat-to-usage-migration",
+     "docTitle": "We moved from seats to usage: a postmortem",
+     "source": "Parcelbase engineering blog (fictional company)",
+     "heading": "What we would do again",
+     "text": "We would move to usage again, but as a hybrid: a platform fee that covers a baseline volume, then a per-shipment rate above it. The platform fee kept revenue predictable, and grandfathering existing customers for one renewal cycle removed most of the pushback."
+    }
+   ],
+   "seq": 67,
+   "t": 6565
+  },
+  {
+   "type": "report",
+   "report": {
+    "title": "Should an early-stage B2B SaaS move from seat-based to usage-based pricing?",
+    "summary": [
+     {
+      "id": "c11",
+      "text": "Usage-based companies in the sample reported a median net revenue retention of 121%, compared with 110% for seat-based peers.",
+      "citations": [
+       {
+        "passageId": "usage-pricing-benchmarks#2",
+        "quote": "Usage-based companies in the sample reported a median net revenue retention of 121%, compared with 110% for seat-based peers."
+       }
+      ]
+     },
+     {
+      "id": "c12",
+      "text": "Monthly revenue for usage-based companies varied 2.4 times more than for seat-based companies, and finance teams reported that forecasting error doubled in the first year after adopting a consumption metric.",
+      "citations": [
+       {
+        "passageId": "usage-pricing-benchmarks#3",
+        "quote": "Monthly revenue for usage-based companies varied 2.4 times more than for seat-based companies, and finance teams reported that forecasting error doubled in the first year after adopting a consumption metric."
+       }
+      ]
+     },
+     {
+      "id": "c13",
+      "text": "Usage-based companies in our sample showed a median net revenue retention of 108%, within two points of comparable seat-based companies.",
+      "citations": [
+       {
+        "passageId": "pricing-controlled-study#1",
+        "quote": "Usage-based companies in our sample showed a median net revenue retention of 108%, within two points of comparable seat-based companies."
+       }
+      ]
+     }
+    ],
+    "sections": [
+     {
+      "heading": "Evidence & benchmarks",
+      "claims": [
+       {
+        "id": "c1",
+        "text": "Usage-based companies in the sample reported a median net revenue retention of 121%, compared with 110% for seat-based peers.",
+        "citations": [
+         {
+          "passageId": "usage-pricing-benchmarks#2",
+          "quote": "Usage-based companies in the sample reported a median net revenue retention of 121%, compared with 110% for seat-based peers."
+         }
+        ]
+       },
+       {
+        "id": "c2",
+        "text": "This benchmark covers 412 B2B SaaS companies between $2M and $80M in annual recurring revenue.",
+        "citations": [
+         {
+          "passageId": "usage-pricing-benchmarks#1",
+          "quote": "This benchmark covers 412 B2B SaaS companies between $2M and $80M in annual recurring revenue."
+         }
+        ]
+       },
+       {
+        "id": "c3",
+        "text": "Early-stage companies may see larger effects from pricing changes because their customer base is still forming.",
+        "citations": [
+         {
+          "passageId": "pricing-controlled-study#4",
+          "quote": "Early-stage companies may see larger effects from pricing changes because their customer base is still forming."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Risks & failure modes",
+      "claims": [
+       {
+        "id": "c4",
+        "text": "Monthly revenue for usage-based companies varied 2.4 times more than for seat-based companies, and finance teams reported that forecasting error doubled in the first year after adopting a consumption metric.",
+        "citations": [
+         {
+          "passageId": "usage-pricing-benchmarks#3",
+          "quote": "Monthly revenue for usage-based companies varied 2.4 times more than for seat-based companies, and finance teams reported that forecasting error doubled in the first year after adopting a consumption metric."
+         }
+        ]
+       },
+       {
+        "id": "c5",
+        "text": "Expansion came from three sources in roughly equal measure for hybrid-priced products: added seats, usage above the plan allowance, and upgrades to a higher tier.",
+        "citations": [
+         {
+          "passageId": "expansion-revenue-study#2",
+          "quote": "Expansion came from three sources in roughly equal measure for hybrid-priced products: added seats, usage above the plan allowance, and upgrades to a higher tier."
+         }
+        ]
+       },
+       {
+        "id": "c6",
+        "text": "Sixty-four percent of engineering leaders preferred usage-based pricing for infrastructure tools, but 71% wanted a spending cap or alert.",
+        "citations": [
+         {
+          "passageId": "developer-tool-pricing-survey#4",
+          "quote": "Sixty-four percent of engineering leaders preferred usage-based pricing for infrastructure tools, but 71% wanted a spending cap or alert."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "What works in practice",
+      "claims": [
+       {
+        "id": "c7",
+        "text": "Usage-based companies in our sample showed a median net revenue retention of 108%, within two points of comparable seat-based companies.",
+        "citations": [
+         {
+          "passageId": "pricing-controlled-study#1",
+          "quote": "Usage-based companies in our sample showed a median net revenue retention of 108%, within two points of comparable seat-based companies."
+         }
+        ]
+       },
+       {
+        "id": "c8",
+        "text": "Pure usage pricing scares buyers and pure seat pricing caps expansion.",
+        "citations": [
+         {
+          "passageId": "hybrid-pricing-playbook#1",
+          "quote": "Pure usage pricing scares buyers and pure seat pricing caps expansion."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Caveats & counter-evidence",
+      "claims": [
+       {
+        "id": "c9",
+        "text": "Usage pricing looked better in raw benchmarks largely because infrastructure and API companies, which already expand well, tend to choose it.",
+        "citations": [
+         {
+          "passageId": "pricing-controlled-study#2",
+          "quote": "Usage pricing looked better in raw benchmarks largely because infrastructure and API companies, which already expand well, tend to choose it."
+         }
+        ]
+       },
+       {
+        "id": "c10",
+        "text": "We would move to usage again, but as a hybrid: a platform fee that covers a baseline volume, then a per-shipment rate above it.",
+        "citations": [
+         {
+          "passageId": "seat-to-usage-migration#4",
+          "quote": "We would move to usage again, but as a hybrid: a platform fee that covers a baseline volume, then a per-shipment rate above it."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "seq": 68,
+   "t": 6565
+  },
+  {
+   "type": "agent.finished",
+   "agent": "writer",
+   "summary": "13 claims",
+   "seq": 69,
+   "t": 6565
+  },
+  {
+   "type": "agent.started",
+   "agent": "verifier",
+   "role": "verifier",
+   "label": "Citation check",
+   "detail": "Finds each quote in its source",
+   "seq": 70,
+   "t": 6565
+  },
+  {
+   "type": "citations.checked",
+   "checks": [
+    {
+     "claimId": "c11",
+     "passageId": "usage-pricing-benchmarks#2",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      0,
+      125
+     ]
+    },
+    {
+     "claimId": "c12",
+     "passageId": "usage-pricing-benchmarks#3",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      33,
+      240
+     ]
+    },
+    {
+     "claimId": "c13",
+     "passageId": "pricing-controlled-study#1",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      205,
+      341
+     ]
+    },
+    {
+     "claimId": "c1",
+     "passageId": "usage-pricing-benchmarks#2",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      0,
+      125
+     ]
+    },
+    {
+     "claimId": "c2",
+     "passageId": "usage-pricing-benchmarks#1",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      0,
+      94
+     ]
+    },
+    {
+     "claimId": "c3",
+     "passageId": "pricing-controlled-study#4",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      80,
+      191
+     ]
+    },
+    {
+     "claimId": "c4",
+     "passageId": "usage-pricing-benchmarks#3",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      33,
+      240
+     ]
+    },
+    {
+     "claimId": "c5",
+     "passageId": "expansion-revenue-study#2",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      0,
+      162
+     ]
+    },
+    {
+     "claimId": "c6",
+     "passageId": "developer-tool-pricing-survey#4",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      0,
+      137
+     ]
+    },
+    {
+     "claimId": "c7",
+     "passageId": "pricing-controlled-study#1",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      205,
+      341
+     ]
+    },
+    {
+     "claimId": "c8",
+     "passageId": "hybrid-pricing-playbook#1",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      0,
+      70
+     ]
+    },
+    {
+     "claimId": "c9",
+     "passageId": "pricing-controlled-study#2",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      277,
+      418
+     ]
+    },
+    {
+     "claimId": "c10",
+     "passageId": "seat-to-usage-migration#4",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      0,
+      127
+     ]
+    }
+   ],
+   "seq": 71,
+   "t": 6568
+  },
+  {
+   "type": "agent.finished",
+   "agent": "verifier",
+   "summary": "13/13 quotes found word for word",
+   "seq": 72,
+   "t": 6568
+  },
+  {
+   "type": "agent.started",
+   "agent": "critic",
+   "role": "critic",
+   "label": "Critic",
+   "detail": "Judges support, finds contradictions",
+   "seq": 73,
+   "t": 6568
+  },
+  {
+   "type": "agent.thought",
+   "agent": "critic",
+   "text": "Cross-checking numeric claims against other sources in the corpus.",
+   "seq": 74,
+   "t": 6568
+  },
+  {
+   "type": "tool.call",
+   "agent": "critic",
+   "callId": "t21",
+   "tool": "search_corpus",
+   "input": {
+    "query": "Usage-based companies in the sample reported a median net revenue retention of 121%, compared with 110% for seat-based peers."
+   },
+   "seq": 75,
+   "t": 6568
+  },
+  {
+   "type": "tool.result",
+   "agent": "critic",
+   "callId": "t21",
+   "summary": "4 passages, best: “Retention and expansion”",
+   "hits": [
+    {
+     "id": "usage-pricing-benchmarks#2",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Retention and expansion",
+     "score": 31.53,
+     "snippet": "Usage-based companies in the sample reported a median net revenue retention of 121%, compared with 110% for seat-based peers. Most of the gap came from expansion rather than lower churn: usage-based customers expanded w…"
+    },
+    {
+     "id": "pricing-controlled-study#1",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "heading": "The headline numbers mislead",
+     "score": 17.92,
+     "snippet": "Benchmarks often show that usage-based companies retain revenue better. When we controlled for company size, sales motion and customer segment across 96 portfolio companies, the effect mostly disappeared. Usage-based co…"
+    },
+    {
+     "id": "expansion-revenue-study#1",
+     "docTitle": "Where expansion revenue comes from",
+     "heading": "Net revenue retention benchmarks",
+     "score": 13.73,
+     "snippet": "Across 120 B2B SaaS companies, median net revenue retention was 104%. The top quartile reached 118% or more, almost entirely through expansion rather than lower churn."
+    },
+    {
+     "id": "usage-pricing-benchmarks#1",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Sample and method",
+     "score": 13.17,
+     "snippet": "This benchmark covers 412 B2B SaaS companies between $2M and $80M in annual recurring revenue. Companies were classified as usage-based when more than half of revenue moved with a consumption metric such as API calls, r…"
+    }
+   ],
+   "seq": 76,
+   "t": 6568
+  },
+  {
+   "type": "tool.call",
+   "agent": "critic",
+   "callId": "t22",
+   "tool": "search_corpus",
+   "input": {
+    "query": "Usage-based companies in our sample showed a median net revenue retention of 108%, within two points of comparable seat-based companies."
+   },
+   "seq": 77,
+   "t": 7184
+  },
+  {
+   "type": "tool.result",
+   "agent": "critic",
+   "callId": "t22",
+   "summary": "4 passages, best: “The headline numbers mislead”",
+   "hits": [
+    {
+     "id": "pricing-controlled-study#1",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "heading": "The headline numbers mislead",
+     "score": 31.18,
+     "snippet": "Benchmarks often show that usage-based companies retain revenue better. When we controlled for company size, sales motion and customer segment across 96 portfolio companies, the effect mostly disappeared. Usage-based co…"
+    },
+    {
+     "id": "usage-pricing-benchmarks#2",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Retention and expansion",
+     "score": 17.12,
+     "snippet": "Usage-based companies in the sample reported a median net revenue retention of 121%, compared with 110% for seat-based peers. Most of the gap came from expansion rather than lower churn: usage-based customers expanded w…"
+    },
+    {
+     "id": "expansion-revenue-study#1",
+     "docTitle": "Where expansion revenue comes from",
+     "heading": "Net revenue retention benchmarks",
+     "score": 13.73,
+     "snippet": "Across 120 B2B SaaS companies, median net revenue retention was 104%. The top quartile reached 118% or more, almost entirely through expansion rather than lower churn."
+    },
+    {
+     "id": "usage-pricing-benchmarks#1",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "heading": "Sample and method",
+     "score": 13.17,
+     "snippet": "This benchmark covers 412 B2B SaaS companies between $2M and $80M in annual recurring revenue. Companies were classified as usage-based when more than half of revenue moved with a consumption metric such as API calls, r…"
+    }
+   ],
+   "seq": 78,
+   "t": 7185
+  },
+  {
+   "type": "tool.call",
+   "agent": "critic",
+   "callId": "t23",
+   "tool": "search_corpus",
+   "input": {
+    "query": "Sixty-four percent of engineering leaders preferred usage-based pricing for infrastructure tools, but 71% wanted a spending cap or alert."
+   },
+   "seq": 79,
+   "t": 7796
+  },
+  {
+   "type": "tool.result",
+   "agent": "critic",
+   "callId": "t23",
+   "summary": "4 passages, best: “Usage-based pricing and predictability”",
+   "hits": [
+    {
+     "id": "developer-tool-pricing-survey#4",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Usage-based pricing and predictability",
+     "score": 44.43,
+     "snippet": "Sixty-four percent of engineering leaders preferred usage-based pricing for infrastructure tools, but 71% wanted a spending cap or alert. Surprise bills were the most common reason for switching vendors in the past year."
+    },
+    {
+     "id": "developer-tool-pricing-survey#1",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Sample",
+     "score": 11.44,
+     "snippet": "We surveyed 1,100 engineering leaders and analyzed pricing pages of 210 developer tools."
+    },
+    {
+     "id": "hybrid-pricing-playbook#3",
+     "docTitle": "The Hybrid Pricing Playbook",
+     "heading": "Guardrails",
+     "score": 11.41,
+     "snippet": "Every usage component needs three guardrails before launch: a real-time usage dashboard, spend alerts at 50%, 80% and 100% of a customer-defined budget, and a hard cap option. Companies that launched without spend alert…"
+    },
+    {
+     "id": "billing-infra-lessons#3",
+     "docTitle": "Lessons from Building Usage Billing",
+     "heading": "Spend controls",
+     "score": 9.99,
+     "snippet": "Surprise invoices are the fastest way to lose trust. Customers can set a monthly budget, receive alerts as they approach it, and choose whether to block usage or keep going at the cap. Customers who set a budget churned…"
+    }
+   ],
+   "seq": 80,
+   "t": 7796
+  },
+  {
+   "type": "tool.call",
+   "agent": "critic",
+   "callId": "t24",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "developer-tool-pricing-survey#1"
+   },
+   "seq": 81,
+   "t": 8154
+  },
+  {
+   "type": "tool.result",
+   "agent": "critic",
+   "callId": "t24",
+   "summary": "Developer tool pricing survey 2026 › Sample (13 words)",
+   "hits": [
+    {
+     "id": "developer-tool-pricing-survey#1",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Sample",
+     "score": 1,
+     "snippet": "We surveyed 1,100 engineering leaders and analyzed pricing pages of 210 developer tools."
+    }
+   ],
+   "seq": 82,
+   "t": 8155
+  },
+  {
+   "type": "sources",
+   "passages": [
+    {
+     "id": "usage-pricing-benchmarks#1",
+     "docId": "usage-pricing-benchmarks",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "source": "Meterline Research (fictional)",
+     "heading": "Sample and method",
+     "text": "This benchmark covers 412 B2B SaaS companies between $2M and $80M in annual recurring revenue. Companies were classified as usage-based when more than half of revenue moved with a consumption metric such as API calls, records processed, or compute minutes. Seat-based companies charged primarily per user."
+    },
+    {
+     "id": "usage-pricing-benchmarks#3",
+     "docId": "usage-pricing-benchmarks",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "source": "Meterline Research (fictional)",
+     "heading": "Revenue volatility",
+     "text": "The trade-off is predictability. Monthly revenue for usage-based companies varied 2.4 times more than for seat-based companies, and finance teams reported that forecasting error doubled in the first year after adopting a consumption metric. Companies that paired usage pricing with a minimum annual commitment cut forecasting error by about half."
+    },
+    {
+     "id": "ai-unit-economics#4",
+     "docId": "ai-unit-economics",
+     "docTitle": "AI Unit Economics in Practice",
+     "source": "Brightwire engineering notes (fictional)",
+     "heading": "Guardrails",
+     "text": "Every AI feature should have a per-account budget, rate limits, and an alert when an account's cost exceeds what its plan earns. One runaway integration can erase a month of margin."
+    },
+    {
+     "id": "pricing-controlled-study#4",
+     "docId": "pricing-controlled-study",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "source": "Halden Capital portfolio analytics (fictional)",
+     "heading": "Caveats",
+     "text": "Our sample is small and skews toward companies above $10M in recurring revenue. Early-stage companies may see larger effects from pricing changes because their customer base is still forming."
+    },
+    {
+     "id": "pricing-controlled-study#2",
+     "docId": "pricing-controlled-study",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "source": "Halden Capital portfolio analytics (fictional)",
+     "heading": "What actually explained retention",
+     "text": "The variables that predicted net revenue retention were customer segment and product depth. Companies selling to enterprises retained revenue better under every pricing model, and products with three or more integrated workflows expanded faster regardless of how they charged. Usage pricing looked better in raw benchmarks largely because infrastructure and API companies, which already expand well, tend to choose it."
+    },
+    {
+     "id": "expansion-revenue-study#2",
+     "docId": "expansion-revenue-study",
+     "docTitle": "Where expansion revenue comes from",
+     "source": "Ledgerline SaaS Finance Review (fictional)",
+     "heading": "Seats, usage and upgrades",
+     "text": "Expansion came from three sources in roughly equal measure for hybrid-priced products: added seats, usage above the plan allowance, and upgrades to a higher tier. Pure seat-based products leaned on seats for over 70% of expansion, which tied their growth to customer headcount."
+    },
+    {
+     "id": "pricing-controlled-study#1",
+     "docId": "pricing-controlled-study",
+     "docTitle": "Does pricing model drive retention? A controlled look",
+     "source": "Halden Capital portfolio analytics (fictional)",
+     "heading": "The headline numbers mislead",
+     "text": "Benchmarks often show that usage-based companies retain revenue better. When we controlled for company size, sales motion and customer segment across 96 portfolio companies, the effect mostly disappeared. Usage-based companies in our sample showed a median net revenue retention of 108%, within two points of comparable seat-based companies."
+    },
+    {
+     "id": "usage-pricing-benchmarks#2",
+     "docId": "usage-pricing-benchmarks",
+     "docTitle": "Usage-Based Pricing Benchmarks 2026",
+     "source": "Meterline Research (fictional)",
+     "heading": "Retention and expansion",
+     "text": "Usage-based companies in the sample reported a median net revenue retention of 121%, compared with 110% for seat-based peers. Most of the gap came from expansion rather than lower churn: usage-based customers expanded without a sales conversation because spend rose as adoption rose. Gross logo churn was nearly identical across both groups at roughly 11% per year."
+    },
+    {
+     "id": "seat-to-usage-migration#4",
+     "docId": "seat-to-usage-migration",
+     "docTitle": "We moved from seats to usage: a postmortem",
+     "source": "Parcelbase engineering blog (fictional company)",
+     "heading": "What we would do again",
+     "text": "We would move to usage again, but as a hybrid: a platform fee that covers a baseline volume, then a per-shipment rate above it. The platform fee kept revenue predictable, and grandfathering existing customers for one renewal cycle removed most of the pushback."
+    },
+    {
+     "id": "developer-tool-pricing-survey#4",
+     "docId": "developer-tool-pricing-survey",
+     "docTitle": "Developer tool pricing survey 2026",
+     "source": "Stackwise Developer Economics (fictional)",
+     "heading": "Usage-based pricing and predictability",
+     "text": "Sixty-four percent of engineering leaders preferred usage-based pricing for infrastructure tools, but 71% wanted a spending cap or alert. Surprise bills were the most common reason for switching vendors in the past year."
+    },
+    {
+     "id": "hybrid-pricing-playbook#1",
+     "docId": "hybrid-pricing-playbook",
+     "docTitle": "The Hybrid Pricing Playbook",
+     "source": "Tollgate Pricing Studio newsletter (fictional)",
+     "heading": "Why hybrid models are winning",
+     "text": "Pure usage pricing scares buyers and pure seat pricing caps expansion. Most SaaS companies that changed pricing in the last two years landed on a hybrid: a recurring platform fee plus a usage component. In our client work, 7 out of 10 pricing redesigns ended in a hybrid model."
+    },
+    {
+     "id": "developer-tool-pricing-survey#1",
+     "docId": "developer-tool-pricing-survey",
+     "docTitle": "Developer tool pricing survey 2026",
+     "source": "Stackwise Developer Economics (fictional)",
+     "heading": "Sample",
+     "text": "We surveyed 1,100 engineering leaders and analyzed pricing pages of 210 developer tools."
+    }
+   ],
+   "seq": 83,
+   "t": 8934
+  },
+  {
+   "type": "critique",
+   "judgments": [
+    {
+     "claimId": "c11",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    },
+    {
+     "claimId": "c12",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    },
+    {
+     "claimId": "c13",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    },
+    {
+     "claimId": "c1",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    },
+    {
+     "claimId": "c2",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    },
+    {
+     "claimId": "c3",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    },
+    {
+     "claimId": "c4",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    },
+    {
+     "claimId": "c5",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    },
+    {
+     "claimId": "c6",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    },
+    {
+     "claimId": "c7",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    },
+    {
+     "claimId": "c8",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    },
+    {
+     "claimId": "c9",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    },
+    {
+     "claimId": "c10",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    }
+   ],
+   "contradictions": [
+    {
+     "id": "x1",
+     "topic": "net revenue retention",
+     "a": {
+      "passageId": "pricing-controlled-study#1",
+      "quote": "Usage-based companies in our sample showed a median net revenue retention of 108%, within two points of comparable seat-based companies."
+     },
+     "b": {
+      "passageId": "usage-pricing-benchmarks#2",
+      "quote": "Usage-based companies in the sample reported a median net revenue retention of 121%, compared with 110% for seat-based peers."
+     },
+     "note": "Halden Capital portfolio analytics reports 108% while Meterline Research reports 121%. Check how each sample and definition differs before relying on either number."
+    }
+   ],
+   "seq": 84,
+   "t": 8934
+  },
+  {
+   "type": "agent.finished",
+   "agent": "critic",
+   "summary": "13/13 supported, 1 contradiction",
+   "seq": 85,
+   "t": 8934
+  },
+  {
+   "type": "run.finished",
+   "stats": {
+    "durationMs": 8934,
+    "llmCalls": 0,
+    "toolCalls": 24,
+    "passagesRead": 12,
+    "usage": {
+     "inputTokens": 0,
+     "outputTokens": 0,
+     "costUsd": 0
+    }
+   },
+   "seq": 86,
+   "t": 8935
+  }
+ ]
+}

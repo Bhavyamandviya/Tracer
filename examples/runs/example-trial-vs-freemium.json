@@ -1,0 +1,1898 @@
+{
+ "id": "example-trial-vs-freemium",
+ "createdAt": "2026-12-23T17:24:00.060Z",
+ "events": [
+  {
+   "type": "run.started",
+   "question": "Free trial or freemium: which converts better for a developer tool?",
+   "engine": "offline",
+   "seq": 0,
+   "t": 0
+  },
+  {
+   "type": "agent.started",
+   "agent": "planner",
+   "role": "planner",
+   "label": "Planner",
+   "detail": "Breaks the question into angles",
+   "seq": 1,
+   "t": 0
+  },
+  {
+   "type": "agent.thought",
+   "agent": "planner",
+   "text": "Splitting the question into four research angles: evidence, risks, practice and caveats.",
+   "seq": 2,
+   "t": 0
+  },
+  {
+   "type": "plan",
+   "subquestions": [
+    {
+     "id": "researcher-1",
+     "title": "Evidence & benchmarks",
+     "question": "What do benchmarks and measured data say?",
+     "queries": [
+      "Free trial freemium: converts better developer tool benchmark median average data"
+     ]
+    },
+    {
+     "id": "researcher-2",
+     "title": "Risks & failure modes",
+     "question": "What goes wrong, and what does it cost?",
+     "queries": [
+      "Free trial freemium: converts better developer tool risk harder surprise trade-off"
+     ]
+    },
+    {
+     "id": "researcher-3",
+     "title": "What works in practice",
+     "question": "Which approaches worked, and how were they rolled out?",
+     "queries": [
+      "Free trial freemium: converts better developer tool worked rollout guardrails practice"
+     ]
+    },
+    {
+     "id": "researcher-4",
+     "title": "Caveats & counter-evidence",
+     "question": "Where is the evidence disputed or dependent on context?",
+     "queries": [
+      "Free trial freemium: converts better developer tool controlled caveat mislead regardless"
+     ]
+    }
+   ],
+   "seq": 3,
+   "t": 1117
+  },
+  {
+   "type": "agent.finished",
+   "agent": "planner",
+   "summary": "4 sub-questions",
+   "seq": 4,
+   "t": 1117
+  },
+  {
+   "type": "agent.started",
+   "agent": "researcher-1",
+   "role": "researcher",
+   "label": "Evidence & benchmarks",
+   "detail": "What do benchmarks and measured data say?",
+   "seq": 5,
+   "t": 1117
+  },
+  {
+   "type": "agent.started",
+   "agent": "researcher-2",
+   "role": "researcher",
+   "label": "Risks & failure modes",
+   "detail": "What goes wrong, and what does it cost?",
+   "seq": 6,
+   "t": 1117
+  },
+  {
+   "type": "agent.started",
+   "agent": "researcher-3",
+   "role": "researcher",
+   "label": "What works in practice",
+   "detail": "Which approaches worked, and how were they rolled out?",
+   "seq": 7,
+   "t": 1117
+  },
+  {
+   "type": "agent.started",
+   "agent": "researcher-4",
+   "role": "researcher",
+   "label": "Caveats & counter-evidence",
+   "detail": "Where is the evidence disputed or dependent on context?",
+   "seq": 8,
+   "t": 1117
+  },
+  {
+   "type": "agent.thought",
+   "agent": "researcher-1",
+   "text": "Looking for evidence & benchmarks relevant to the question.",
+   "seq": 9,
+   "t": 1651
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-1",
+   "callId": "t1",
+   "tool": "search_corpus",
+   "input": {
+    "query": "Free trial freemium: converts better developer tool benchmark median average data"
+   },
+   "seq": 10,
+   "t": 1651
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-1",
+   "callId": "t1",
+   "summary": "6 passages, best: “When a trial wins”",
+   "hits": [
+    {
+     "id": "trial-vs-freemium#3",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "When a trial wins",
+     "score": 17.92,
+     "snippet": "A time-limited trial works better for products that need setup, data import or team configuration before they show value. Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the expe…"
+    },
+    {
+     "id": "developer-tool-pricing-survey#2",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Free tiers are expected",
+     "score": 17.16,
+     "snippet": "Eighty-two percent of developers said they would not evaluate a developer tool that had no free tier or free trial. Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to…"
+    },
+    {
+     "id": "trial-vs-freemium#2",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "When freemium wins",
+     "score": 15.33,
+     "snippet": "Freemium works when the product has a natural viral loop or network effect, when the marginal cost of a free user is near zero, and when individual users can adopt it without approval. Collaboration and developer tools…"
+    },
+    {
+     "id": "devtool-plg-report#1",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "heading": "Developers convert differently",
+     "score": 14.48,
+     "snippet": "Developer tools follow a different funnel than business software. Developers try tools for side projects, evaluate several alternatives at once, and rarely hold budget themselves. For developer tools, the free trial con…"
+    },
+    {
+     "id": "trial-vs-freemium#1",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "Headline conversion rates",
+     "score": 14.38,
+     "snippet": "Across 300 B2B products, the free trial conversion rate averages 18% of trial starts, while freemium products convert between 3% and 5% of signups to paid. The two numbers are not directly comparable: freemium funnels c…"
+    },
+    {
+     "id": "trial-vs-freemium#4",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "Reverse trials",
+     "score": 12.34,
+     "snippet": "A growing number of products use a reverse trial: new users get the full paid tier for 14 days, then drop to a free plan instead of losing access. Reverse trials raised paid conversion by about a quarter compared with p…"
+    }
+   ],
+   "seq": 11,
+   "t": 1651
+  },
+  {
+   "type": "agent.thought",
+   "agent": "researcher-2",
+   "text": "Looking for risks & failure modes relevant to the question.",
+   "seq": 12,
+   "t": 1865
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-2",
+   "callId": "t2",
+   "tool": "search_corpus",
+   "input": {
+    "query": "Free trial freemium: converts better developer tool risk harder surprise trade-off"
+   },
+   "seq": 13,
+   "t": 1865
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-2",
+   "callId": "t2",
+   "summary": "6 passages, best: “Free tiers are expected”",
+   "hits": [
+    {
+     "id": "developer-tool-pricing-survey#2",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Free tiers are expected",
+     "score": 17.16,
+     "snippet": "Eighty-two percent of developers said they would not evaluate a developer tool that had no free tier or free trial. Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to…"
+    },
+    {
+     "id": "trial-vs-freemium#3",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "When a trial wins",
+     "score": 15.33,
+     "snippet": "A time-limited trial works better for products that need setup, data import or team configuration before they show value. Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the expe…"
+    },
+    {
+     "id": "devtool-plg-report#1",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "heading": "Developers convert differently",
+     "score": 14.48,
+     "snippet": "Developer tools follow a different funnel than business software. Developers try tools for side projects, evaluate several alternatives at once, and rarely hold budget themselves. For developer tools, the free trial con…"
+    },
+    {
+     "id": "trial-vs-freemium#2",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "When freemium wins",
+     "score": 13.54,
+     "snippet": "Freemium works when the product has a natural viral loop or network effect, when the marginal cost of a free user is near zero, and when individual users can adopt it without approval. Collaboration and developer tools…"
+    },
+    {
+     "id": "trial-vs-freemium#1",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "Headline conversion rates",
+     "score": 12.64,
+     "snippet": "Across 300 B2B products, the free trial conversion rate averages 18% of trial starts, while freemium products convert between 3% and 5% of signups to paid. The two numbers are not directly comparable: freemium funnels c…"
+    },
+    {
+     "id": "developer-tool-pricing-survey#3",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Trials still matter for teams",
+     "score": 10.68,
+     "snippet": "Time-limited trials of team features converted 22% of trial starts when the trial began after the workspace had at least three active members, against 9% when it began at signup."
+    }
+   ],
+   "seq": 14,
+   "t": 1865
+  },
+  {
+   "type": "agent.thought",
+   "agent": "researcher-3",
+   "text": "Looking for what works in practice relevant to the question.",
+   "seq": 15,
+   "t": 2082
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-3",
+   "callId": "t3",
+   "tool": "search_corpus",
+   "input": {
+    "query": "Free trial freemium: converts better developer tool worked rollout guardrails practice"
+   },
+   "seq": 16,
+   "t": 2082
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-3",
+   "callId": "t3",
+   "summary": "6 passages, best: “When a trial wins”",
+   "hits": [
+    {
+     "id": "trial-vs-freemium#3",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "When a trial wins",
+     "score": 17.23,
+     "snippet": "A time-limited trial works better for products that need setup, data import or team configuration before they show value. Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the expe…"
+    },
+    {
+     "id": "developer-tool-pricing-survey#2",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Free tiers are expected",
+     "score": 17.16,
+     "snippet": "Eighty-two percent of developers said they would not evaluate a developer tool that had no free tier or free trial. Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to…"
+    },
+    {
+     "id": "trial-vs-freemium#2",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "When freemium wins",
+     "score": 15.43,
+     "snippet": "Freemium works when the product has a natural viral loop or network effect, when the marginal cost of a free user is near zero, and when individual users can adopt it without approval. Collaboration and developer tools…"
+    },
+    {
+     "id": "devtool-plg-report#1",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "heading": "Developers convert differently",
+     "score": 14.48,
+     "snippet": "Developer tools follow a different funnel than business software. Developers try tools for side projects, evaluate several alternatives at once, and rarely hold budget themselves. For developer tools, the free trial con…"
+    },
+    {
+     "id": "trial-vs-freemium#1",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "Headline conversion rates",
+     "score": 12.64,
+     "snippet": "Across 300 B2B products, the free trial conversion rate averages 18% of trial starts, while freemium products convert between 3% and 5% of signups to paid. The two numbers are not directly comparable: freemium funnels c…"
+    },
+    {
+     "id": "devtool-plg-report#3",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "heading": "Free tiers as distribution",
+     "score": 11.12,
+     "snippet": "Generous free tiers act as distribution for developer tools. In our survey, 64% of developers who later championed a paid purchase at work had first used the free tier on a personal project. Removing or shrinking a free…"
+    }
+   ],
+   "seq": 17,
+   "t": 2082
+  },
+  {
+   "type": "agent.thought",
+   "agent": "researcher-4",
+   "text": "Looking for caveats & counter-evidence relevant to the question.",
+   "seq": 18,
+   "t": 2300
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-4",
+   "callId": "t4",
+   "tool": "search_corpus",
+   "input": {
+    "query": "Free trial freemium: converts better developer tool controlled caveat mislead regardless"
+   },
+   "seq": 19,
+   "t": 2300
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-4",
+   "callId": "t4",
+   "summary": "6 passages, best: “Free tiers are expected”",
+   "hits": [
+    {
+     "id": "developer-tool-pricing-survey#2",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Free tiers are expected",
+     "score": 17.16,
+     "snippet": "Eighty-two percent of developers said they would not evaluate a developer tool that had no free tier or free trial. Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to…"
+    },
+    {
+     "id": "trial-vs-freemium#3",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "When a trial wins",
+     "score": 15.33,
+     "snippet": "A time-limited trial works better for products that need setup, data import or team configuration before they show value. Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the expe…"
+    },
+    {
+     "id": "devtool-plg-report#1",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "heading": "Developers convert differently",
+     "score": 14.48,
+     "snippet": "Developer tools follow a different funnel than business software. Developers try tools for side projects, evaluate several alternatives at once, and rarely hold budget themselves. For developer tools, the free trial con…"
+    },
+    {
+     "id": "trial-vs-freemium#2",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "When freemium wins",
+     "score": 13.54,
+     "snippet": "Freemium works when the product has a natural viral loop or network effect, when the marginal cost of a free user is near zero, and when individual users can adopt it without approval. Collaboration and developer tools…"
+    },
+    {
+     "id": "trial-vs-freemium#1",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "Headline conversion rates",
+     "score": 12.64,
+     "snippet": "Across 300 B2B products, the free trial conversion rate averages 18% of trial starts, while freemium products convert between 3% and 5% of signups to paid. The two numbers are not directly comparable: freemium funnels c…"
+    },
+    {
+     "id": "developer-tool-pricing-survey#3",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Trials still matter for teams",
+     "score": 10.68,
+     "snippet": "Time-limited trials of team features converted 22% of trial starts when the trial began after the workspace had at least three active members, against 9% when it began at signup."
+    }
+   ],
+   "seq": 20,
+   "t": 2300
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-1",
+   "callId": "t5",
+   "tool": "search_corpus",
+   "input": {
+    "query": "Free trial freemium: converts better developer tool When a trial wins"
+   },
+   "seq": 21,
+   "t": 2315
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-1",
+   "callId": "t5",
+   "summary": "6 passages, best: “When a trial wins”",
+   "hits": [
+    {
+     "id": "trial-vs-freemium#3",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "When a trial wins",
+     "score": 19.88,
+     "snippet": "A time-limited trial works better for products that need setup, data import or team configuration before they show value. Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the expe…"
+    },
+    {
+     "id": "trial-vs-freemium#2",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "When freemium wins",
+     "score": 18.06,
+     "snippet": "Freemium works when the product has a natural viral loop or network effect, when the marginal cost of a free user is near zero, and when individual users can adopt it without approval. Collaboration and developer tools…"
+    },
+    {
+     "id": "developer-tool-pricing-survey#2",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Free tiers are expected",
+     "score": 17.16,
+     "snippet": "Eighty-two percent of developers said they would not evaluate a developer tool that had no free tier or free trial. Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to…"
+    },
+    {
+     "id": "devtool-plg-report#1",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "heading": "Developers convert differently",
+     "score": 14.48,
+     "snippet": "Developer tools follow a different funnel than business software. Developers try tools for side projects, evaluate several alternatives at once, and rarely hold budget themselves. For developer tools, the free trial con…"
+    },
+    {
+     "id": "trial-vs-freemium#1",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "Headline conversion rates",
+     "score": 12.64,
+     "snippet": "Across 300 B2B products, the free trial conversion rate averages 18% of trial starts, while freemium products convert between 3% and 5% of signups to paid. The two numbers are not directly comparable: freemium funnels c…"
+    },
+    {
+     "id": "developer-tool-pricing-survey#3",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Trials still matter for teams",
+     "score": 10.68,
+     "snippet": "Time-limited trials of team features converted 22% of trial starts when the trial began after the workspace had at least three active members, against 9% when it began at signup."
+    }
+   ],
+   "seq": 22,
+   "t": 2315
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-2",
+   "callId": "t6",
+   "tool": "search_corpus",
+   "input": {
+    "query": "Free trial freemium: converts better developer tool Free tiers are expected"
+   },
+   "seq": 23,
+   "t": 2520
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-2",
+   "callId": "t6",
+   "summary": "6 passages, best: “Free tiers are expected”",
+   "hits": [
+    {
+     "id": "developer-tool-pricing-survey#2",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Free tiers are expected",
+     "score": 25.33,
+     "snippet": "Eighty-two percent of developers said they would not evaluate a developer tool that had no free tier or free trial. Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to…"
+    },
+    {
+     "id": "trial-vs-freemium#3",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "When a trial wins",
+     "score": 15.33,
+     "snippet": "A time-limited trial works better for products that need setup, data import or team configuration before they show value. Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the expe…"
+    },
+    {
+     "id": "devtool-plg-report#1",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "heading": "Developers convert differently",
+     "score": 14.48,
+     "snippet": "Developer tools follow a different funnel than business software. Developers try tools for side projects, evaluate several alternatives at once, and rarely hold budget themselves. For developer tools, the free trial con…"
+    },
+    {
+     "id": "devtool-plg-report#3",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "heading": "Free tiers as distribution",
+     "score": 13.6,
+     "snippet": "Generous free tiers act as distribution for developer tools. In our survey, 64% of developers who later championed a paid purchase at work had first used the free tier on a personal project. Removing or shrinking a free…"
+    },
+    {
+     "id": "trial-vs-freemium#2",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "When freemium wins",
+     "score": 13.54,
+     "snippet": "Freemium works when the product has a natural viral loop or network effect, when the marginal cost of a free user is near zero, and when individual users can adopt it without approval. Collaboration and developer tools…"
+    },
+    {
+     "id": "trial-vs-freemium#4",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "Reverse trials",
+     "score": 12.76,
+     "snippet": "A growing number of products use a reverse trial: new users get the full paid tier for 14 days, then drop to a free plan instead of losing access. Reverse trials raised paid conversion by about a quarter compared with p…"
+    }
+   ],
+   "seq": 24,
+   "t": 2520
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-3",
+   "callId": "t7",
+   "tool": "search_corpus",
+   "input": {
+    "query": "Free trial freemium: converts better developer tool When a trial wins"
+   },
+   "seq": 25,
+   "t": 2737
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-3",
+   "callId": "t7",
+   "summary": "6 passages, best: “When a trial wins”",
+   "hits": [
+    {
+     "id": "trial-vs-freemium#3",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "When a trial wins",
+     "score": 19.88,
+     "snippet": "A time-limited trial works better for products that need setup, data import or team configuration before they show value. Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the expe…"
+    },
+    {
+     "id": "trial-vs-freemium#2",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "When freemium wins",
+     "score": 18.06,
+     "snippet": "Freemium works when the product has a natural viral loop or network effect, when the marginal cost of a free user is near zero, and when individual users can adopt it without approval. Collaboration and developer tools…"
+    },
+    {
+     "id": "developer-tool-pricing-survey#2",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Free tiers are expected",
+     "score": 17.16,
+     "snippet": "Eighty-two percent of developers said they would not evaluate a developer tool that had no free tier or free trial. Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to…"
+    },
+    {
+     "id": "devtool-plg-report#1",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "heading": "Developers convert differently",
+     "score": 14.48,
+     "snippet": "Developer tools follow a different funnel than business software. Developers try tools for side projects, evaluate several alternatives at once, and rarely hold budget themselves. For developer tools, the free trial con…"
+    },
+    {
+     "id": "trial-vs-freemium#1",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "Headline conversion rates",
+     "score": 12.64,
+     "snippet": "Across 300 B2B products, the free trial conversion rate averages 18% of trial starts, while freemium products convert between 3% and 5% of signups to paid. The two numbers are not directly comparable: freemium funnels c…"
+    },
+    {
+     "id": "developer-tool-pricing-survey#3",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Trials still matter for teams",
+     "score": 10.68,
+     "snippet": "Time-limited trials of team features converted 22% of trial starts when the trial began after the workspace had at least three active members, against 9% when it began at signup."
+    }
+   ],
+   "seq": 26,
+   "t": 2737
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-1",
+   "callId": "t8",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "trial-vs-freemium#3"
+   },
+   "seq": 27,
+   "t": 2925
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-1",
+   "callId": "t8",
+   "summary": "Free trial vs freemium: conversion data across 300 products › When a trial wins (39 words)",
+   "hits": [
+    {
+     "id": "trial-vs-freemium#3",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "When a trial wins",
+     "score": 1,
+     "snippet": "A time-limited trial works better for products that need setup, data import or team configuration before they show value. Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the expe…"
+    }
+   ],
+   "seq": 28,
+   "t": 2925
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-4",
+   "callId": "t9",
+   "tool": "search_corpus",
+   "input": {
+    "query": "Free trial freemium: converts better developer tool Free tiers are expected"
+   },
+   "seq": 29,
+   "t": 2957
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-4",
+   "callId": "t9",
+   "summary": "6 passages, best: “Free tiers are expected”",
+   "hits": [
+    {
+     "id": "developer-tool-pricing-survey#2",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Free tiers are expected",
+     "score": 25.33,
+     "snippet": "Eighty-two percent of developers said they would not evaluate a developer tool that had no free tier or free trial. Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to…"
+    },
+    {
+     "id": "trial-vs-freemium#3",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "When a trial wins",
+     "score": 15.33,
+     "snippet": "A time-limited trial works better for products that need setup, data import or team configuration before they show value. Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the expe…"
+    },
+    {
+     "id": "devtool-plg-report#1",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "heading": "Developers convert differently",
+     "score": 14.48,
+     "snippet": "Developer tools follow a different funnel than business software. Developers try tools for side projects, evaluate several alternatives at once, and rarely hold budget themselves. For developer tools, the free trial con…"
+    },
+    {
+     "id": "devtool-plg-report#3",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "heading": "Free tiers as distribution",
+     "score": 13.6,
+     "snippet": "Generous free tiers act as distribution for developer tools. In our survey, 64% of developers who later championed a paid purchase at work had first used the free tier on a personal project. Removing or shrinking a free…"
+    },
+    {
+     "id": "trial-vs-freemium#2",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "When freemium wins",
+     "score": 13.54,
+     "snippet": "Freemium works when the product has a natural viral loop or network effect, when the marginal cost of a free user is near zero, and when individual users can adopt it without approval. Collaboration and developer tools…"
+    },
+    {
+     "id": "trial-vs-freemium#4",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "Reverse trials",
+     "score": 12.76,
+     "snippet": "A growing number of products use a reverse trial: new users get the full paid tier for 14 days, then drop to a free plan instead of losing access. Reverse trials raised paid conversion by about a quarter compared with p…"
+    }
+   ],
+   "seq": 30,
+   "t": 2957
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-2",
+   "callId": "t10",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "devtool-plg-report#1"
+   },
+   "seq": 31,
+   "t": 3127
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-2",
+   "callId": "t10",
+   "summary": "PLG Metrics for Developer Tools › Developers convert differently (48 words)",
+   "hits": [
+    {
+     "id": "devtool-plg-report#1",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "heading": "Developers convert differently",
+     "score": 1,
+     "snippet": "Developer tools follow a different funnel than business software. Developers try tools for side projects, evaluate several alternatives at once, and rarely hold budget themselves. For developer tools, the free trial con…"
+    }
+   ],
+   "seq": 32,
+   "t": 3127
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-3",
+   "callId": "t11",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "trial-vs-freemium#1"
+   },
+   "seq": 33,
+   "t": 3346
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-3",
+   "callId": "t11",
+   "summary": "Free trial vs freemium: conversion data across 300 products › Headline conversion rates (46 words)",
+   "hits": [
+    {
+     "id": "trial-vs-freemium#1",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "Headline conversion rates",
+     "score": 1,
+     "snippet": "Across 300 B2B products, the free trial conversion rate averages 18% of trial starts, while freemium products convert between 3% and 5% of signups to paid. The two numbers are not directly comparable: freemium funnels c…"
+    }
+   ],
+   "seq": 34,
+   "t": 3347
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-1",
+   "callId": "t12",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "developer-tool-pricing-survey#2"
+   },
+   "seq": 35,
+   "t": 3378
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-1",
+   "callId": "t12",
+   "summary": "Developer tool pricing survey 2026 › Free tiers are expected (47 words)",
+   "hits": [
+    {
+     "id": "developer-tool-pricing-survey#2",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Free tiers are expected",
+     "score": 1,
+     "snippet": "Eighty-two percent of developers said they would not evaluate a developer tool that had no free tier or free trial. Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to…"
+    }
+   ],
+   "seq": 36,
+   "t": 3378
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-4",
+   "callId": "t13",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "developer-tool-pricing-survey#2"
+   },
+   "seq": 37,
+   "t": 3565
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-4",
+   "callId": "t13",
+   "summary": "Developer tool pricing survey 2026 › Free tiers are expected (47 words)",
+   "hits": [
+    {
+     "id": "developer-tool-pricing-survey#2",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Free tiers are expected",
+     "score": 1,
+     "snippet": "Eighty-two percent of developers said they would not evaluate a developer tool that had no free tier or free trial. Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to…"
+    }
+   ],
+   "seq": 38,
+   "t": 3565
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-2",
+   "callId": "t14",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "devtool-plg-report#3"
+   },
+   "seq": 39,
+   "t": 3581
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-2",
+   "callId": "t14",
+   "summary": "PLG Metrics for Developer Tools › Free tiers as distribution (52 words)",
+   "hits": [
+    {
+     "id": "devtool-plg-report#3",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "heading": "Free tiers as distribution",
+     "score": 1,
+     "snippet": "Generous free tiers act as distribution for developer tools. In our survey, 64% of developers who later championed a paid purchase at work had first used the free tier on a personal project. Removing or shrinking a free…"
+    }
+   ],
+   "seq": 40,
+   "t": 3581
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-3",
+   "callId": "t15",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "developer-tool-pricing-survey#3"
+   },
+   "seq": 41,
+   "t": 3799
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-3",
+   "callId": "t15",
+   "summary": "Developer tool pricing survey 2026 › Trials still matter for teams (30 words)",
+   "hits": [
+    {
+     "id": "developer-tool-pricing-survey#3",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Trials still matter for teams",
+     "score": 1,
+     "snippet": "Time-limited trials of team features converted 22% of trial starts when the trial began after the workspace had at least three active members, against 9% when it began at signup."
+    }
+   ],
+   "seq": 42,
+   "t": 3800
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-1",
+   "callId": "t16",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "trial-vs-freemium#2"
+   },
+   "seq": 43,
+   "t": 3831
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-1",
+   "callId": "t16",
+   "summary": "Free trial vs freemium: conversion data across 300 products › When freemium wins (46 words)",
+   "hits": [
+    {
+     "id": "trial-vs-freemium#2",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "When freemium wins",
+     "score": 1,
+     "snippet": "Freemium works when the product has a natural viral loop or network effect, when the marginal cost of a free user is near zero, and when individual users can adopt it without approval. Collaboration and developer tools…"
+    }
+   ],
+   "seq": 44,
+   "t": 3831
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-4",
+   "callId": "t17",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "trial-vs-freemium#3"
+   },
+   "seq": 45,
+   "t": 4017
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-4",
+   "callId": "t17",
+   "summary": "Free trial vs freemium: conversion data across 300 products › When a trial wins (39 words)",
+   "hits": [
+    {
+     "id": "trial-vs-freemium#3",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "When a trial wins",
+     "score": 1,
+     "snippet": "A time-limited trial works better for products that need setup, data import or team configuration before they show value. Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the expe…"
+    }
+   ],
+   "seq": 46,
+   "t": 4017
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-2",
+   "callId": "t18",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "trial-vs-freemium#4"
+   },
+   "seq": 47,
+   "t": 4047
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-2",
+   "callId": "t18",
+   "summary": "Free trial vs freemium: conversion data across 300 products › Reverse trials (53 words)",
+   "hits": [
+    {
+     "id": "trial-vs-freemium#4",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "Reverse trials",
+     "score": 1,
+     "snippet": "A growing number of products use a reverse trial: new users get the full paid tier for 14 days, then drop to a free plan instead of losing access. Reverse trials raised paid conversion by about a quarter compared with p…"
+    }
+   ],
+   "seq": 48,
+   "t": 4047
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-3",
+   "callId": "t19",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "trial-vs-freemium#3"
+   },
+   "seq": 49,
+   "t": 4250
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-3",
+   "callId": "t19",
+   "summary": "Free trial vs freemium: conversion data across 300 products › When a trial wins (39 words)",
+   "hits": [
+    {
+     "id": "trial-vs-freemium#3",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "When a trial wins",
+     "score": 1,
+     "snippet": "A time-limited trial works better for products that need setup, data import or team configuration before they show value. Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the expe…"
+    }
+   ],
+   "seq": 50,
+   "t": 4251
+  },
+  {
+   "type": "agent.thought",
+   "agent": "researcher-1",
+   "text": "Kept 3 findings from 3 passages read.",
+   "seq": 51,
+   "t": 4282
+  },
+  {
+   "type": "tool.call",
+   "agent": "researcher-4",
+   "callId": "t20",
+   "tool": "read_passage",
+   "input": {
+    "passage_id": "devtool-plg-report#1"
+   },
+   "seq": 52,
+   "t": 4470
+  },
+  {
+   "type": "tool.result",
+   "agent": "researcher-4",
+   "callId": "t20",
+   "summary": "PLG Metrics for Developer Tools › Developers convert differently (48 words)",
+   "hits": [
+    {
+     "id": "devtool-plg-report#1",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "heading": "Developers convert differently",
+     "score": 1,
+     "snippet": "Developer tools follow a different funnel than business software. Developers try tools for side projects, evaluate several alternatives at once, and rarely hold budget themselves. For developer tools, the free trial con…"
+    }
+   ],
+   "seq": 53,
+   "t": 4470
+  },
+  {
+   "type": "agent.thought",
+   "agent": "researcher-2",
+   "text": "Kept 3 findings from 3 passages read.",
+   "seq": 54,
+   "t": 4500
+  },
+  {
+   "type": "findings",
+   "agent": "researcher-1",
+   "findings": [
+    {
+     "claim": "Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to 5% often cited for freemium software in general.",
+     "citation": {
+      "passageId": "developer-tool-pricing-survey#2",
+      "quote": "Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to 5% often cited for freemium software in general."
+     }
+    },
+    {
+     "claim": "Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the experiments we reviewed.",
+     "citation": {
+      "passageId": "trial-vs-freemium#3",
+      "quote": "Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the experiments we reviewed."
+     }
+    },
+    {
+     "claim": "Collaboration and developer tools fit this pattern because free users invite paying teams.",
+     "citation": {
+      "passageId": "trial-vs-freemium#2",
+      "quote": "Collaboration and developer tools fit this pattern because free users invite paying teams."
+     }
+    }
+   ],
+   "seq": 55,
+   "t": 4594
+  },
+  {
+   "type": "agent.finished",
+   "agent": "researcher-1",
+   "summary": "3 findings",
+   "seq": 56,
+   "t": 4594
+  },
+  {
+   "type": "agent.thought",
+   "agent": "researcher-3",
+   "text": "Kept 3 findings from 3 passages read.",
+   "seq": 57,
+   "t": 4703
+  },
+  {
+   "type": "findings",
+   "agent": "researcher-2",
+   "findings": [
+    {
+     "claim": "For developer tools, the free trial conversion rate averages 9% of trial starts, about half the rate commonly cited for B2B software overall.",
+     "citation": {
+      "passageId": "devtool-plg-report#1",
+      "quote": "For developer tools, the free trial conversion rate averages 9% of trial starts, about half the rate commonly cited for B2B software overall."
+     }
+    },
+    {
+     "claim": "Generous free tiers act as distribution for developer tools.",
+     "citation": {
+      "passageId": "devtool-plg-report#3",
+      "quote": "Generous free tiers act as distribution for developer tools."
+     }
+    },
+    {
+     "claim": "Reverse trials raised paid conversion by about a quarter compared with plain freemium in the products we tracked, while keeping the free user base.",
+     "citation": {
+      "passageId": "trial-vs-freemium#4",
+      "quote": "Reverse trials raised paid conversion by about a quarter compared with plain freemium in the products we tracked, while keeping the free user base."
+     }
+    }
+   ],
+   "seq": 58,
+   "t": 4814
+  },
+  {
+   "type": "agent.finished",
+   "agent": "researcher-2",
+   "summary": "3 findings",
+   "seq": 59,
+   "t": 4814
+  },
+  {
+   "type": "agent.thought",
+   "agent": "researcher-4",
+   "text": "Kept 3 findings from 3 passages read.",
+   "seq": 60,
+   "t": 4921
+  },
+  {
+   "type": "findings",
+   "agent": "researcher-3",
+   "findings": [
+    {
+     "claim": "Across 300 B2B products, the free trial conversion rate averages 18% of trial starts, while freemium products convert between 3% and 5% of signups to paid.",
+     "citation": {
+      "passageId": "trial-vs-freemium#1",
+      "quote": "Across 300 B2B products, the free trial conversion rate averages 18% of trial starts, while freemium products convert between 3% and 5% of signups to paid."
+     }
+    },
+    {
+     "claim": "Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the experiments we reviewed.",
+     "citation": {
+      "passageId": "trial-vs-freemium#3",
+      "quote": "Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the experiments we reviewed."
+     }
+    },
+    {
+     "claim": "Time-limited trials of team features converted 22% of trial starts when the trial began after the workspace had at least three active members, against 9% when it began at signup.",
+     "citation": {
+      "passageId": "developer-tool-pricing-survey#3",
+      "quote": "Time-limited trials of team features converted 22% of trial starts when the trial began after the workspace had at least three active members, against 9% when it began at signup."
+     }
+    }
+   ],
+   "seq": 61,
+   "t": 5016
+  },
+  {
+   "type": "agent.finished",
+   "agent": "researcher-3",
+   "summary": "3 findings",
+   "seq": 62,
+   "t": 5016
+  },
+  {
+   "type": "findings",
+   "agent": "researcher-4",
+   "findings": [
+    {
+     "claim": "Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to 5% often cited for freemium software in general.",
+     "citation": {
+      "passageId": "developer-tool-pricing-survey#2",
+      "quote": "Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to 5% often cited for freemium software in general."
+     }
+    },
+    {
+     "claim": "For developer tools, the free trial conversion rate averages 9% of trial starts, about half the rate commonly cited for B2B software overall.",
+     "citation": {
+      "passageId": "devtool-plg-report#1",
+      "quote": "For developer tools, the free trial conversion rate averages 9% of trial starts, about half the rate commonly cited for B2B software overall."
+     }
+    },
+    {
+     "claim": "Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the experiments we reviewed.",
+     "citation": {
+      "passageId": "trial-vs-freemium#3",
+      "quote": "Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the experiments we reviewed."
+     }
+    }
+   ],
+   "seq": 63,
+   "t": 5237
+  },
+  {
+   "type": "agent.finished",
+   "agent": "researcher-4",
+   "summary": "3 findings",
+   "seq": 64,
+   "t": 5237
+  },
+  {
+   "type": "agent.started",
+   "agent": "writer",
+   "role": "writer",
+   "label": "Writer",
+   "detail": "Synthesizes a cited brief",
+   "seq": 65,
+   "t": 5237
+  },
+  {
+   "type": "agent.thought",
+   "agent": "writer",
+   "text": "Grouping findings by research angle and picking the strongest for the summary.",
+   "seq": 66,
+   "t": 5237
+  },
+  {
+   "type": "sources",
+   "passages": [
+    {
+     "id": "developer-tool-pricing-survey#2",
+     "docId": "developer-tool-pricing-survey",
+     "docTitle": "Developer tool pricing survey 2026",
+     "source": "Stackwise Developer Economics (fictional)",
+     "heading": "Free tiers are expected",
+     "text": "Eighty-two percent of developers said they would not evaluate a developer tool that had no free tier or free trial. Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to 5% often cited for freemium software in general."
+    },
+    {
+     "id": "devtool-plg-report#1",
+     "docId": "devtool-plg-report",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "source": "Stackyard Developer Economics Survey (fictional)",
+     "heading": "Developers convert differently",
+     "text": "Developer tools follow a different funnel than business software. Developers try tools for side projects, evaluate several alternatives at once, and rarely hold budget themselves. For developer tools, the free trial conversion rate averages 9% of trial starts, about half the rate commonly cited for B2B software overall."
+    },
+    {
+     "id": "trial-vs-freemium#1",
+     "docId": "trial-vs-freemium",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "source": "Funnelworks Growth Report (fictional)",
+     "heading": "Headline conversion rates",
+     "text": "Across 300 B2B products, the free trial conversion rate averages 18% of trial starts, while freemium products convert between 3% and 5% of signups to paid. The two numbers are not directly comparable: freemium funnels collect far more signups, many of whom never intended to pay."
+    },
+    {
+     "id": "trial-vs-freemium#3",
+     "docId": "trial-vs-freemium",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "source": "Funnelworks Growth Report (fictional)",
+     "heading": "When a trial wins",
+     "text": "A time-limited trial works better for products that need setup, data import or team configuration before they show value. Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the experiments we reviewed."
+    },
+    {
+     "id": "trial-vs-freemium#2",
+     "docId": "trial-vs-freemium",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "source": "Funnelworks Growth Report (fictional)",
+     "heading": "When freemium wins",
+     "text": "Freemium works when the product has a natural viral loop or network effect, when the marginal cost of a free user is near zero, and when individual users can adopt it without approval. Collaboration and developer tools fit this pattern because free users invite paying teams."
+    },
+    {
+     "id": "devtool-plg-report#3",
+     "docId": "devtool-plg-report",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "source": "Stackyard Developer Economics Survey (fictional)",
+     "heading": "Free tiers as distribution",
+     "text": "Generous free tiers act as distribution for developer tools. In our survey, 64% of developers who later championed a paid purchase at work had first used the free tier on a personal project. Removing or shrinking a free tier reduced new paid team accounts within two quarters in most cases we observed."
+    },
+    {
+     "id": "trial-vs-freemium#4",
+     "docId": "trial-vs-freemium",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "source": "Funnelworks Growth Report (fictional)",
+     "heading": "Reverse trials",
+     "text": "A growing number of products use a reverse trial: new users get the full paid tier for 14 days, then drop to a free plan instead of losing access. Reverse trials raised paid conversion by about a quarter compared with plain freemium in the products we tracked, while keeping the free user base."
+    },
+    {
+     "id": "developer-tool-pricing-survey#3",
+     "docId": "developer-tool-pricing-survey",
+     "docTitle": "Developer tool pricing survey 2026",
+     "source": "Stackwise Developer Economics (fictional)",
+     "heading": "Trials still matter for teams",
+     "text": "Time-limited trials of team features converted 22% of trial starts when the trial began after the workspace had at least three active members, against 9% when it began at signup."
+    }
+   ],
+   "seq": 67,
+   "t": 6569
+  },
+  {
+   "type": "report",
+   "report": {
+    "title": "Free trial or freemium: which converts better for a developer tool?",
+    "summary": [
+     {
+      "id": "c9",
+      "text": "Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to 5% often cited for freemium software in general.",
+      "citations": [
+       {
+        "passageId": "developer-tool-pricing-survey#2",
+        "quote": "Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to 5% often cited for freemium software in general."
+       }
+      ]
+     },
+     {
+      "id": "c10",
+      "text": "For developer tools, the free trial conversion rate averages 9% of trial starts, about half the rate commonly cited for B2B software overall.",
+      "citations": [
+       {
+        "passageId": "devtool-plg-report#1",
+        "quote": "For developer tools, the free trial conversion rate averages 9% of trial starts, about half the rate commonly cited for B2B software overall."
+       }
+      ]
+     },
+     {
+      "id": "c11",
+      "text": "Across 300 B2B products, the free trial conversion rate averages 18% of trial starts, while freemium products convert between 3% and 5% of signups to paid.",
+      "citations": [
+       {
+        "passageId": "trial-vs-freemium#1",
+        "quote": "Across 300 B2B products, the free trial conversion rate averages 18% of trial starts, while freemium products convert between 3% and 5% of signups to paid."
+       }
+      ]
+     }
+    ],
+    "sections": [
+     {
+      "heading": "Evidence & benchmarks",
+      "claims": [
+       {
+        "id": "c1",
+        "text": "Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to 5% often cited for freemium software in general.",
+        "citations": [
+         {
+          "passageId": "developer-tool-pricing-survey#2",
+          "quote": "Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to 5% often cited for freemium software in general."
+         }
+        ]
+       },
+       {
+        "id": "c2",
+        "text": "Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the experiments we reviewed.",
+        "citations": [
+         {
+          "passageId": "trial-vs-freemium#3",
+          "quote": "Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the experiments we reviewed."
+         }
+        ]
+       },
+       {
+        "id": "c3",
+        "text": "Collaboration and developer tools fit this pattern because free users invite paying teams.",
+        "citations": [
+         {
+          "passageId": "trial-vs-freemium#2",
+          "quote": "Collaboration and developer tools fit this pattern because free users invite paying teams."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "Risks & failure modes",
+      "claims": [
+       {
+        "id": "c4",
+        "text": "For developer tools, the free trial conversion rate averages 9% of trial starts, about half the rate commonly cited for B2B software overall.",
+        "citations": [
+         {
+          "passageId": "devtool-plg-report#1",
+          "quote": "For developer tools, the free trial conversion rate averages 9% of trial starts, about half the rate commonly cited for B2B software overall."
+         }
+        ]
+       },
+       {
+        "id": "c5",
+        "text": "Generous free tiers act as distribution for developer tools.",
+        "citations": [
+         {
+          "passageId": "devtool-plg-report#3",
+          "quote": "Generous free tiers act as distribution for developer tools."
+         }
+        ]
+       },
+       {
+        "id": "c6",
+        "text": "Reverse trials raised paid conversion by about a quarter compared with plain freemium in the products we tracked, while keeping the free user base.",
+        "citations": [
+         {
+          "passageId": "trial-vs-freemium#4",
+          "quote": "Reverse trials raised paid conversion by about a quarter compared with plain freemium in the products we tracked, while keeping the free user base."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "heading": "What works in practice",
+      "claims": [
+       {
+        "id": "c7",
+        "text": "Across 300 B2B products, the free trial conversion rate averages 18% of trial starts, while freemium products convert between 3% and 5% of signups to paid.",
+        "citations": [
+         {
+          "passageId": "trial-vs-freemium#1",
+          "quote": "Across 300 B2B products, the free trial conversion rate averages 18% of trial starts, while freemium products convert between 3% and 5% of signups to paid."
+         }
+        ]
+       },
+       {
+        "id": "c8",
+        "text": "Time-limited trials of team features converted 22% of trial starts when the trial began after the workspace had at least three active members, against 9% when it began at signup.",
+        "citations": [
+         {
+          "passageId": "developer-tool-pricing-survey#3",
+          "quote": "Time-limited trials of team features converted 22% of trial starts when the trial began after the workspace had at least three active members, against 9% when it began at signup."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "seq": 68,
+   "t": 6569
+  },
+  {
+   "type": "agent.finished",
+   "agent": "writer",
+   "summary": "11 claims",
+   "seq": 69,
+   "t": 6569
+  },
+  {
+   "type": "agent.started",
+   "agent": "verifier",
+   "role": "verifier",
+   "label": "Citation check",
+   "detail": "Finds each quote in its source",
+   "seq": 70,
+   "t": 6569
+  },
+  {
+   "type": "citations.checked",
+   "checks": [
+    {
+     "claimId": "c9",
+     "passageId": "developer-tool-pricing-survey#2",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      116,
+      267
+     ]
+    },
+    {
+     "claimId": "c10",
+     "passageId": "devtool-plg-report#1",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      180,
+      321
+     ]
+    },
+    {
+     "claimId": "c11",
+     "passageId": "trial-vs-freemium#1",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      0,
+      155
+     ]
+    },
+    {
+     "claimId": "c1",
+     "passageId": "developer-tool-pricing-survey#2",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      116,
+      267
+     ]
+    },
+    {
+     "claimId": "c2",
+     "passageId": "trial-vs-freemium#3",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      122,
+      239
+     ]
+    },
+    {
+     "claimId": "c3",
+     "passageId": "trial-vs-freemium#2",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      185,
+      275
+     ]
+    },
+    {
+     "claimId": "c4",
+     "passageId": "devtool-plg-report#1",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      180,
+      321
+     ]
+    },
+    {
+     "claimId": "c5",
+     "passageId": "devtool-plg-report#3",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      0,
+      60
+     ]
+    },
+    {
+     "claimId": "c6",
+     "passageId": "trial-vs-freemium#4",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      147,
+      294
+     ]
+    },
+    {
+     "claimId": "c7",
+     "passageId": "trial-vs-freemium#1",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      0,
+      155
+     ]
+    },
+    {
+     "claimId": "c8",
+     "passageId": "developer-tool-pricing-survey#3",
+     "quoteStatus": "exact",
+     "matchScore": 1,
+     "span": [
+      0,
+      178
+     ]
+    }
+   ],
+   "seq": 71,
+   "t": 6571
+  },
+  {
+   "type": "agent.finished",
+   "agent": "verifier",
+   "summary": "11/11 quotes found word for word",
+   "seq": 72,
+   "t": 6571
+  },
+  {
+   "type": "agent.started",
+   "agent": "critic",
+   "role": "critic",
+   "label": "Critic",
+   "detail": "Judges support, finds contradictions",
+   "seq": 73,
+   "t": 6571
+  },
+  {
+   "type": "agent.thought",
+   "agent": "critic",
+   "text": "Cross-checking numeric claims against other sources in the corpus.",
+   "seq": 74,
+   "t": 6571
+  },
+  {
+   "type": "tool.call",
+   "agent": "critic",
+   "callId": "t21",
+   "tool": "search_corpus",
+   "input": {
+    "query": "Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to 5% often cited for freemium software in general."
+   },
+   "seq": 75,
+   "t": 6571
+  },
+  {
+   "type": "tool.result",
+   "agent": "critic",
+   "callId": "t21",
+   "summary": "4 passages, best: “Free tiers are expected”",
+   "hits": [
+    {
+     "id": "developer-tool-pricing-survey#2",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Free tiers are expected",
+     "score": 52.4,
+     "snippet": "Eighty-two percent of developers said they would not evaluate a developer tool that had no free tier or free trial. Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to…"
+    },
+    {
+     "id": "devtool-plg-report#1",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "heading": "Developers convert differently",
+     "score": 18.83,
+     "snippet": "Developer tools follow a different funnel than business software. Developers try tools for side projects, evaluate several alternatives at once, and rarely hold budget themselves. For developer tools, the free trial con…"
+    },
+    {
+     "id": "trial-vs-freemium#1",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "Headline conversion rates",
+     "score": 17.03,
+     "snippet": "Across 300 B2B products, the free trial conversion rate averages 18% of trial starts, while freemium products convert between 3% and 5% of signups to paid. The two numbers are not directly comparable: freemium funnels c…"
+    },
+    {
+     "id": "devtool-plg-report#3",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "heading": "Free tiers as distribution",
+     "score": 16.52,
+     "snippet": "Generous free tiers act as distribution for developer tools. In our survey, 64% of developers who later championed a paid purchase at work had first used the free tier on a personal project. Removing or shrinking a free…"
+    }
+   ],
+   "seq": 76,
+   "t": 6571
+  },
+  {
+   "type": "tool.call",
+   "agent": "critic",
+   "callId": "t22",
+   "tool": "search_corpus",
+   "input": {
+    "query": "For developer tools, the free trial conversion rate averages 9% of trial starts, about half the rate commonly cited for B2B software overall."
+   },
+   "seq": 77,
+   "t": 7185
+  },
+  {
+   "type": "tool.result",
+   "agent": "critic",
+   "callId": "t22",
+   "summary": "4 passages, best: “Developers convert differently”",
+   "hits": [
+    {
+     "id": "devtool-plg-report#1",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "heading": "Developers convert differently",
+     "score": 41.48,
+     "snippet": "Developer tools follow a different funnel than business software. Developers try tools for side projects, evaluate several alternatives at once, and rarely hold budget themselves. For developer tools, the free trial con…"
+    },
+    {
+     "id": "trial-vs-freemium#1",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "Headline conversion rates",
+     "score": 19.75,
+     "snippet": "Across 300 B2B products, the free trial conversion rate averages 18% of trial starts, while freemium products convert between 3% and 5% of signups to paid. The two numbers are not directly comparable: freemium funnels c…"
+    },
+    {
+     "id": "developer-tool-pricing-survey#2",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Free tiers are expected",
+     "score": 18.8,
+     "snippet": "Eighty-two percent of developers said they would not evaluate a developer tool that had no free tier or free trial. Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to…"
+    },
+    {
+     "id": "developer-tool-pricing-survey#3",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Trials still matter for teams",
+     "score": 14.23,
+     "snippet": "Time-limited trials of team features converted 22% of trial starts when the trial began after the workspace had at least three active members, against 9% when it began at signup."
+    }
+   ],
+   "seq": 78,
+   "t": 7185
+  },
+  {
+   "type": "tool.call",
+   "agent": "critic",
+   "callId": "t23",
+   "tool": "search_corpus",
+   "input": {
+    "query": "Across 300 B2B products, the free trial conversion rate averages 18% of trial starts, while freemium products convert between 3% and 5% of signups to paid."
+   },
+   "seq": 79,
+   "t": 7797
+  },
+  {
+   "type": "tool.result",
+   "agent": "critic",
+   "callId": "t23",
+   "summary": "4 passages, best: “Headline conversion rates”",
+   "hits": [
+    {
+     "id": "trial-vs-freemium#1",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "Headline conversion rates",
+     "score": 46.99,
+     "snippet": "Across 300 B2B products, the free trial conversion rate averages 18% of trial starts, while freemium products convert between 3% and 5% of signups to paid. The two numbers are not directly comparable: freemium funnels c…"
+    },
+    {
+     "id": "trial-vs-freemium#4",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "Reverse trials",
+     "score": 20.79,
+     "snippet": "A growing number of products use a reverse trial: new users get the full paid tier for 14 days, then drop to a free plan instead of losing access. Reverse trials raised paid conversion by about a quarter compared with p…"
+    },
+    {
+     "id": "devtool-plg-report#1",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "heading": "Developers convert differently",
+     "score": 19.89,
+     "snippet": "Developer tools follow a different funnel than business software. Developers try tools for side projects, evaluate several alternatives at once, and rarely hold budget themselves. For developer tools, the free trial con…"
+    },
+    {
+     "id": "developer-tool-pricing-survey#2",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Free tiers are expected",
+     "score": 19.09,
+     "snippet": "Eighty-two percent of developers said they would not evaluate a developer tool that had no free tier or free trial. Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to…"
+    }
+   ],
+   "seq": 80,
+   "t": 7797
+  },
+  {
+   "type": "tool.call",
+   "agent": "critic",
+   "callId": "t24",
+   "tool": "search_corpus",
+   "input": {
+    "query": "Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the experiments we reviewed."
+   },
+   "seq": 81,
+   "t": 8420
+  },
+  {
+   "type": "tool.result",
+   "agent": "critic",
+   "callId": "t24",
+   "summary": "4 passages, best: “When a trial wins”",
+   "hits": [
+    {
+     "id": "trial-vs-freemium#3",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "When a trial wins",
+     "score": 38,
+     "snippet": "A time-limited trial works better for products that need setup, data import or team configuration before they show value. Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the expe…"
+    },
+    {
+     "id": "developer-tool-pricing-survey#3",
+     "docTitle": "Developer tool pricing survey 2026",
+     "heading": "Trials still matter for teams",
+     "score": 6.78,
+     "snippet": "Time-limited trials of team features converted 22% of trial starts when the trial began after the workspace had at least three active members, against 9% when it began at signup."
+    },
+    {
+     "id": "trial-vs-freemium#4",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "heading": "Reverse trials",
+     "score": 6.63,
+     "snippet": "A growing number of products use a reverse trial: new users get the full paid tier for 14 days, then drop to a free plan instead of losing access. Reverse trials raised paid conversion by about a quarter compared with p…"
+    },
+    {
+     "id": "devtool-plg-report#1",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "heading": "Developers convert differently",
+     "score": 5.94,
+     "snippet": "Developer tools follow a different funnel than business software. Developers try tools for side projects, evaluate several alternatives at once, and rarely hold budget themselves. For developer tools, the free trial con…"
+    }
+   ],
+   "seq": 82,
+   "t": 8420
+  },
+  {
+   "type": "sources",
+   "passages": [
+    {
+     "id": "trial-vs-freemium#3",
+     "docId": "trial-vs-freemium",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "source": "Funnelworks Growth Report (fictional)",
+     "heading": "When a trial wins",
+     "text": "A time-limited trial works better for products that need setup, data import or team configuration before they show value. Trials create urgency, and a 14-day trial converted better than a 30-day trial in 61% of the experiments we reviewed."
+    },
+    {
+     "id": "devtool-plg-report#1",
+     "docId": "devtool-plg-report",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "source": "Stackyard Developer Economics Survey (fictional)",
+     "heading": "Developers convert differently",
+     "text": "Developer tools follow a different funnel than business software. Developers try tools for side projects, evaluate several alternatives at once, and rarely hold budget themselves. For developer tools, the free trial conversion rate averages 9% of trial starts, about half the rate commonly cited for B2B software overall."
+    },
+    {
+     "id": "trial-vs-freemium#1",
+     "docId": "trial-vs-freemium",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "source": "Funnelworks Growth Report (fictional)",
+     "heading": "Headline conversion rates",
+     "text": "Across 300 B2B products, the free trial conversion rate averages 18% of trial starts, while freemium products convert between 3% and 5% of signups to paid. The two numbers are not directly comparable: freemium funnels collect far more signups, many of whom never intended to pay."
+    },
+    {
+     "id": "developer-tool-pricing-survey#2",
+     "docId": "developer-tool-pricing-survey",
+     "docTitle": "Developer tool pricing survey 2026",
+     "source": "Stackwise Developer Economics (fictional)",
+     "heading": "Free tiers are expected",
+     "text": "Eighty-two percent of developers said they would not evaluate a developer tool that had no free tier or free trial. Developer tools with a free tier converted 6% of active free workspaces to paid, higher than the 3% to 5% often cited for freemium software in general."
+    },
+    {
+     "id": "devtool-plg-report#3",
+     "docId": "devtool-plg-report",
+     "docTitle": "PLG Metrics for Developer Tools",
+     "source": "Stackyard Developer Economics Survey (fictional)",
+     "heading": "Free tiers as distribution",
+     "text": "Generous free tiers act as distribution for developer tools. In our survey, 64% of developers who later championed a paid purchase at work had first used the free tier on a personal project. Removing or shrinking a free tier reduced new paid team accounts within two quarters in most cases we observed."
+    },
+    {
+     "id": "developer-tool-pricing-survey#3",
+     "docId": "developer-tool-pricing-survey",
+     "docTitle": "Developer tool pricing survey 2026",
+     "source": "Stackwise Developer Economics (fictional)",
+     "heading": "Trials still matter for teams",
+     "text": "Time-limited trials of team features converted 22% of trial starts when the trial began after the workspace had at least three active members, against 9% when it began at signup."
+    },
+    {
+     "id": "trial-vs-freemium#2",
+     "docId": "trial-vs-freemium",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "source": "Funnelworks Growth Report (fictional)",
+     "heading": "When freemium wins",
+     "text": "Freemium works when the product has a natural viral loop or network effect, when the marginal cost of a free user is near zero, and when individual users can adopt it without approval. Collaboration and developer tools fit this pattern because free users invite paying teams."
+    },
+    {
+     "id": "trial-vs-freemium#4",
+     "docId": "trial-vs-freemium",
+     "docTitle": "Free trial vs freemium: conversion data across 300 products",
+     "source": "Funnelworks Growth Report (fictional)",
+     "heading": "Reverse trials",
+     "text": "A growing number of products use a reverse trial: new users get the full paid tier for 14 days, then drop to a free plan instead of losing access. Reverse trials raised paid conversion by about a quarter compared with plain freemium in the products we tracked, while keeping the free user base."
+    }
+   ],
+   "seq": 83,
+   "t": 9545
+  },
+  {
+   "type": "critique",
+   "judgments": [
+    {
+     "claimId": "c9",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    },
+    {
+     "claimId": "c10",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    },
+    {
+     "claimId": "c11",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    },
+    {
+     "claimId": "c1",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    },
+    {
+     "claimId": "c2",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    },
+    {
+     "claimId": "c3",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    },
+    {
+     "claimId": "c4",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    },
+    {
+     "claimId": "c5",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    },
+    {
+     "claimId": "c6",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    },
+    {
+     "claimId": "c7",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    },
+    {
+     "claimId": "c8",
+     "verdict": "supported",
+     "note": "The claim restates the cited passage."
+    }
+   ],
+   "contradictions": [
+    {
+     "id": "x1",
+     "topic": "free trial conversion",
+     "a": {
+      "passageId": "devtool-plg-report#1",
+      "quote": "For developer tools, the free trial conversion rate averages 9% of trial starts, about half the rate commonly cited for B2B software overall."
+     },
+     "b": {
+      "passageId": "trial-vs-freemium#1",
+      "quote": "Across 300 B2B products, the free trial conversion rate averages 18% of trial starts, while freemium products convert between 3% and 5% of signups to paid."
+     },
+     "note": "Stackyard Developer Economics Survey reports 9% while Funnelworks Growth Report reports 18%. Check how each sample and definition differs before relying on either number."
+    }
+   ],
+   "seq": 84,
+   "t": 9545
+  },
+  {
+   "type": "agent.finished",
+   "agent": "critic",
+   "summary": "11/11 supported, 1 contradiction",
+   "seq": 85,
+   "t": 9545
+  },
+  {
+   "type": "run.finished",
+   "stats": {
+    "durationMs": 9545,
+    "llmCalls": 0,
+    "toolCalls": 24,
+    "passagesRead": 8,
+    "usage": {
+     "inputTokens": 0,
+     "outputTokens": 0,
+     "costUsd": 0
+    }
+   },
+   "seq": 86,
+   "t": 9545
+  }
+ ]
+}

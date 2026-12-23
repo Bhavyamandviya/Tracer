@@ -13,7 +13,7 @@ npm install
 npm run dev      # http://localhost:3000
 ```
 
-Pick a suggested question. Without credentials, Tracer runs its **offline engine**: the same pipeline, events and UI, with deterministic heuristics standing in for the LLM. Nothing is mocked or pre-recorded; every run really searches the corpus, reads passages, checks quotes and looks for contradictions.
+Pick a suggested question. Without credentials, Tracer runs its **offline engine**: the same pipeline, events and UI, with deterministic heuristics standing in for the LLM. Nothing is mocked: every run really searches the corpus, reads passages, checks quotes and looks for contradictions. The four example runs under Recent runs were recorded the same way (`npx tsx scripts/record-examples.ts`) so a fresh deploy has something to replay.
 
 To run real Claude agents:
 
@@ -62,7 +62,7 @@ run.started → agent.started → tool.call → tool.result → findings → rep
 → sources → citations.checked → critique → run.finished
 ```
 
-- **Server** (`src/lib/runs.ts`): runs live in an in-memory registry, fan events out to subscribers, and are written to `.data/runs/<id>.json` when they finish.
+- **Server** (`src/lib/runs.ts`): runs live in an in-memory registry, fan events out to subscribers, and are written to `.data/runs/<id>.json` when they finish (on Vercel, whose filesystem is read-only, to the OS temp dir instead, which lasts only while the instance is warm; `TRACER_DATA_DIR` overrides). Recorded examples in `examples/runs/` are listed alongside them.
 - **Transport** (`src/app/api/runs/[id]/events/route.ts`): Server-Sent Events. A subscriber gets the log so far, then live events. Reloading the page or opening the run from another tab works mid-run.
 - **Client** (`src/lib/reduce.ts`): one pure reducer turns `RunEvent[]` into the whole UI state. The live view, the replay scrubber and the run list all use it.
 - **Engines** (`src/lib/engine/`): `claude.ts` and `offline.ts` implement the same four-method `Engine` interface. The orchestrator owns sequencing, parallelism and events, so engines only describe what an agent does.
@@ -79,22 +79,24 @@ run.started → agent.started → tool.call → tool.result → findings → rep
 ## What's interesting here
 
 1. **Citations are verified by code, not trusted.** The citation check runs after the writer and doesn't use an LLM: it looks for each quoted sentence in the cited passage, falls back to an in-order fuzzy match, and stores the character span. The drawer highlights exactly that span. A model that invents a quote gets a red `✕` chip, whatever the critic says.
-2. **Contradictions come out into the open.** The critic compares sources against each other. In the offline engine, a numeric detector pairs statements about the same metric (NRR, trial conversion, churn, AI gross margin) that differ materially. The demo corpus has four such disagreements planted on purpose.
+2. **Contradictions come out into the open.** The critic compares sources against each other. In the offline engine, a numeric detector pairs statements about the same metric (NRR, trial conversion, churn, AI gross margin) that differ materially. The demo corpus has several such disagreements planted on purpose.
 3. **Event sourcing makes debugging a UI feature.** Because state is `reduce(events)`, replay and time-travel cost nothing extra. Drag the scrubber to see exactly what each agent knew at second 3.
 4. **One pipeline, two engines.** The offline engine isn't a mock. It plans by research angle, runs real BM25 searches, follows leads by heading, picks findings by relevance, and avoids passages other researchers already claimed. That keeps the demo free and deterministic while exercising every code path the Claude engine uses.
 5. **Graceful partial failure.** A researcher that errors is marked failed on the graph, and the run continues with the others.
 
 ## The demo corpus
 
-`corpus/` contains 12 short documents about SaaS pricing, trials, churn and AI unit economics. **All sources, companies and figures are fictional**, written for this demo and labeled "(fictional)". Some contradict each other on purpose so the critic has something to find. Replace or extend them with your own markdown (front matter: `title`, `source`, `published`), or paste documents into the app.
+`corpus/` contains 16 short documents about SaaS pricing, trials, churn, activation, expansion, billing and AI unit economics. **All sources, companies and figures are fictional**, written for this demo and labeled "(fictional)". Some contradict each other on purpose so the critic has something to find. Replace or extend them with your own markdown (front matter: `title`, `source`, `published`), or paste documents into the app.
 
 ## Project layout
 
 ```
 corpus/                     seeded markdown sources
+examples/runs/              recorded example runs (scripts/record-examples.ts)
 src/lib/types.ts            event protocol and domain types
 src/lib/reduce.ts           events → UI state (shared by client and server)
 src/lib/runs.ts             run registry, SSE fan-out, persistence
+src/lib/datadir.ts          where runs and user documents are stored
 src/lib/corpus.ts           loading, chunking, BM25, user documents
 src/lib/engine/
   orchestrator.ts           planner → researchers ∥ → writer → check → critic

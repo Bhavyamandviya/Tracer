@@ -6,12 +6,14 @@ import { claudeEngine } from "./engine/claude";
 import { offlineEngine } from "./engine/offline";
 import { runPipeline } from "./engine/orchestrator";
 import { summarize } from "./reduce";
+import { DATA_DIR, EXAMPLE_RUN_DIR } from "./datadir";
 
 // Event-sourced run store. A live run keeps its log in memory and fans events out
-// to SSE subscribers; finished runs are written to .data/runs/<id>.json and can be
-// replayed later from the same log.
+// to SSE subscribers; finished runs are written to <data dir>/runs/<id>.json and can be
+// replayed later from the same log. Recorded examples in examples/runs are listed too.
 
-const RUN_DIR = path.join(process.cwd(), ".data", "runs");
+const RUN_DIR = path.join(DATA_DIR, "runs");
+const RUN_DIRS = [EXAMPLE_RUN_DIR, RUN_DIR];
 
 interface LiveRun {
   id: string;
@@ -70,18 +72,25 @@ export function startRun(question: string, engineKind: EngineKind): string {
 }
 
 function persist(run: LiveRun) {
-  fs.mkdirSync(RUN_DIR, { recursive: true });
-  fs.writeFileSync(
-    path.join(RUN_DIR, `${run.id}.json`),
-    JSON.stringify({ id: run.id, createdAt: run.createdAt, events: run.events }, null, 1),
-  );
+  try {
+    fs.mkdirSync(RUN_DIR, { recursive: true });
+    fs.writeFileSync(
+      path.join(RUN_DIR, `${run.id}.json`),
+      JSON.stringify({ id: run.id, createdAt: run.createdAt, events: run.events }, null, 1),
+    );
+  } catch (err) {
+    // The run stays replayable from memory; failing to save it must not fail the run.
+    console.error(`Could not save run ${run.id}:`, err);
+  }
 }
 
 function readStored(id: string): { id: string; createdAt: string; events: RunEvent[] } | null {
   if (!/^[a-z0-9-]+$/i.test(id)) return null;
-  const file = path.join(RUN_DIR, `${id}.json`);
-  if (!fs.existsSync(file)) return null;
-  return JSON.parse(fs.readFileSync(file, "utf8"));
+  for (const dir of RUN_DIRS) {
+    const file = path.join(dir, `${id}.json`);
+    if (fs.existsSync(/*turbopackIgnore: true*/ file)) return JSON.parse(fs.readFileSync(/*turbopackIgnore: true*/ file, "utf8"));
+  }
+  return null;
 }
 
 /** Subscribe to a run: replays the log so far, then streams new events. Returns unsubscribe, or null if unknown. */
@@ -116,10 +125,12 @@ export function cancelRun(id: string): boolean {
 
 export function listRuns(limit = 12): RunSummary[] {
   const byId = new Map<string, RunSummary>();
-  if (fs.existsSync(RUN_DIR)) {
-    for (const f of fs.readdirSync(RUN_DIR).filter((f) => f.endsWith(".json"))) {
+  // examples/runs reaches the server bundle through outputFileTracingIncludes in next.config.ts.
+  for (const dir of RUN_DIRS) {
+    if (!fs.existsSync(/*turbopackIgnore: true*/ dir)) continue;
+    for (const f of fs.readdirSync(/*turbopackIgnore: true*/ dir).filter((f) => f.endsWith(".json"))) {
       try {
-        const r = JSON.parse(fs.readFileSync(path.join(RUN_DIR, f), "utf8"));
+        const r = JSON.parse(fs.readFileSync(/*turbopackIgnore: true*/ path.join(dir, f), "utf8"));
         byId.set(r.id, summarize(r.id, r.createdAt, r.events));
       } catch {
         /* skip unreadable file */
