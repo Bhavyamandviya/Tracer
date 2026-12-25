@@ -22,6 +22,8 @@ interface LiveRun extends ClientRun {
 
 const KEY = "tracer.run.";
 const KEEP = 12;
+/** The server sends at least a heartbeat every 15 s (sse.ts), so a longer silence means the stream is dead. */
+const STALL_MS = 20_000;
 const live = new Map<string, LiveRun>();
 
 function readStored(id: string): ClientRun | null {
@@ -72,17 +74,19 @@ function push(run: LiveRun, event: RunEvent) {
 
 /** End a run from this side, when the server can no longer tell us how it ended. */
 function endLocally(run: LiveRun, message: string) {
+  if (!run.events.length) push(run, { type: "run.started", question: run.question, engine: run.engine ?? "offline", seq: 0, t: 0 });
   const t = Math.max(Date.now() - Date.parse(run.createdAt), run.events.at(-1)?.t ?? 0);
   const input: RunEventInput = { type: "run.error", message };
   push(run, { ...input, seq: run.events.length, t } as RunEvent);
 }
 
-async function* frames(body: ReadableStream<Uint8Array>) {
+async function* frames(body: ReadableStream<Uint8Array>, onData: () => void) {
   const reader = body.pipeThrough(new TextDecoderStream() as ReadableWritablePair<string, Uint8Array>).getReader();
   let buffer = "";
   for (;;) {
     const { done, value } = await reader.read();
     if (done) return;
+    onData();
     buffer += value;
     let end: number;
     while ((end = buffer.indexOf("\n\n")) >= 0) {
@@ -98,20 +102,39 @@ async function* frames(body: ReadableStream<Uint8Array>) {
 /** Start a run. Resolves with its id as soon as the server accepts it; events keep arriving after that. */
 export async function startRun(question: string, engine?: EngineKind): Promise<string> {
   const abort = new AbortController();
-  const res = await fetch("/api/runs", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ question, engine }),
-    signal: abort.signal,
-  });
-  if (!res.ok || !res.body) {
-    const data = await res.json().catch(() => null);
-    throw new Error(data?.error ?? "Could not start the run.");
+  let stalled = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const alive = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      stalled = true;
+      abort.abort();
+    }, STALL_MS);
+  };
+
+  let stream: ReturnType<typeof frames>;
+  let started: { id: string; createdAt: string };
+  alive();
+  try {
+    const res = await fetch("/api/runs", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, engine }),
+      signal: abort.signal,
+    });
+    if (!res.ok || !res.body) {
+      const data = await res.json().catch(() => null);
+      throw new Error(data?.error ?? "Could not start the run.");
+    }
+    stream = frames(res.body, alive);
+    const first = await stream.next();
+    if (first.done || first.value.event !== "run") throw new Error("Could not start the run.");
+    started = JSON.parse(first.value.data);
+  } catch (err) {
+    clearTimeout(timer);
+    throw stalled ? new Error("The server didn't respond. Please try again.") : err;
   }
-  const stream = frames(res.body);
-  const first = await stream.next();
-  if (first.done || first.value.event !== "run") throw new Error("Could not start the run.");
-  const { id, createdAt } = JSON.parse(first.value.data) as { id: string; createdAt: string };
+  const { id, createdAt } = started;
   const run: LiveRun = { id, createdAt, question, engine, events: [], done: false, listeners: new Set(), abort };
   live.set(id, run);
   store(run);
@@ -125,7 +148,9 @@ export async function startRun(question: string, engine?: EngineKind): Promise<s
     } catch {
       /* handled below: the stream broke or was stopped */
     }
+    clearTimeout(timer);
     if (run.done) store(run);
+    else if (stalled) endLocally(run, "The server stopped responding before the run finished.");
     else endLocally(run, abort.signal.aborted ? "Run stopped." : "The connection was lost before the run finished.");
     for (const l of run.listeners) l();
   })();

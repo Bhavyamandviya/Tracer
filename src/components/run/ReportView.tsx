@@ -149,7 +149,7 @@ export function ReportView({
               </section>
             </article>
           ) : (
-            <Waiting state={state} findings={findingsCount} />
+            <Waiting state={state} findings={findingsCount} onAsk={onAsk} />
           ))}
 
         {tab === "conflicts" && (
@@ -317,7 +317,7 @@ function NotCovered({ state, onAsk }: { state: RunState; onAsk: (question: strin
   );
 }
 
-function Waiting({ state, findings }: { state: RunState; findings: number }) {
+function Waiting({ state, findings, onAsk }: { state: RunState; findings: number; onAsk: (question: string) => void }) {
   const msg =
     state.status === "error"
       ? `The run failed: ${state.error}`
@@ -329,6 +329,11 @@ function Waiting({ state, findings }: { state: RunState; findings: number }) {
   return (
     <div className="mx-auto max-w-[760px] px-6 py-8">
       <p className={cx("text-sm", state.status === "error" ? "text-bad" : "text-muted")}>{msg}</p>
+      {state.status === "error" && state.question && (
+        <button onClick={() => onAsk(state.question)} className="mt-4 rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-black">
+          Run it again
+        </button>
+      )}
       {state.status !== "error" && (
         <div className="mt-6 space-y-3">
           <div className="shimmer h-7 w-2/3 rounded-md" />
