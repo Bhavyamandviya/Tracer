@@ -3,16 +3,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { localRuns, startRun } from "@/lib/run-client";
+import { SUGGESTIONS } from "@/lib/suggestions";
 import type { EngineKind, RunSummary } from "@/lib/types";
 import { Card, Dot, NavBar, Pill, ROLE_COLOR, cx, fmtMs, timeAgo } from "../ui";
 import { CorpusPanel } from "./CorpusPanel";
-
-const SUGGESTIONS = [
-  "Should an early-stage B2B SaaS move from seat-based to usage-based pricing?",
-  "Free trial or freemium: which converts better for a developer tool?",
-  "What actually reduces churn in the first 90 days?",
-  "How should we price AI features without destroying gross margin?",
-];
 
 const STEPS = [
   { role: "planner" as const, name: "Planner", text: "Splits the question into 3-4 research angles." },
@@ -41,29 +36,26 @@ export function Home() {
     fetch("/api/runs")
       .then((r) => r.json())
       .then((d) => {
-        setRuns(d.runs);
+        const byId = new Map<string, RunSummary>([...localRuns(), ...(d.runs as RunSummary[])].map((r) => [r.id, r]));
+        setRuns([...byId.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 12));
         setEngine(d.engine);
         setChoice(d.engine.default);
       })
-      .catch(() => setRuns([]));
+      .catch(() => setRuns(localRuns()));
   }, []);
 
   async function run(q = question) {
     if (q.trim().length < 8 || busy) return;
     setBusy(true);
     setError(null);
-    const res = await fetch("/api/runs", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: q.trim(), engine: choice ?? undefined }),
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      setError(data.error ?? "Could not start the run.");
+    try {
+      router.push(`/runs/${await startRun(q.trim(), choice ?? undefined)}`);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      // Next keeps this page mounted (hidden) after navigating, so reset it for the way back.
       setBusy(false);
-      return;
     }
-    router.push(`/runs/${data.id}`);
   }
 
   return (
@@ -169,7 +161,7 @@ export function Home() {
             ))}
           </ol>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-[1.25fr_1fr]">
+          <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
             <Card title="Recent runs" right={runs && <span className="text-xs text-faint">{runs.length} shown</span>}>
               {runs === null ? (
                 <div className="space-y-2 p-4">
@@ -196,7 +188,7 @@ export function Home() {
                         </div>
                         {r.claims != null && (
                           <span className="shrink-0 font-mono text-xs text-muted">
-                            {r.supported ?? 0}/{r.claims} supported
+                            {r.claims === 0 ? "not covered" : `${r.supported ?? 0}/${r.claims} supported`}
                             {r.contradictions ? (
                               <span className="text-bad">
                                 {" "}

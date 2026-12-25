@@ -6,7 +6,7 @@ import { claudeEngine } from "./engine/claude";
 import { offlineEngine } from "./engine/offline";
 import { runPipeline } from "./engine/orchestrator";
 import { summarize } from "./reduce";
-import { DATA_DIR, EXAMPLE_RUN_DIR } from "./datadir";
+import { DATA_DIR, EPHEMERAL, EXAMPLE_RUN_DIR } from "./datadir";
 
 // Event-sourced run store. A live run keeps its log in memory and fans events out
 // to SSE subscribers; finished runs are written to <data dir>/runs/<id>.json and can be
@@ -43,7 +43,7 @@ export function defaultEngine(): EngineKind {
   return claudeAvailable() ? "claude" : "offline";
 }
 
-export function startRun(question: string, engineKind: EngineKind): string {
+export function startRun(question: string, engineKind: EngineKind): { id: string; createdAt: string } {
   const id = randomUUID().slice(0, 8);
   const run: LiveRun = {
     id,
@@ -68,7 +68,7 @@ export function startRun(question: string, engineKind: EngineKind): string {
 
   const engine = engineKind === "claude" ? claudeEngine : offlineEngine;
   void runPipeline(engine, question, emit, run.abort.signal);
-  return id;
+  return { id, createdAt: run.createdAt };
 }
 
 function persist(run: LiveRun) {
@@ -125,8 +125,11 @@ export function cancelRun(id: string): boolean {
 
 export function listRuns(limit = 12): RunSummary[] {
   const byId = new Map<string, RunSummary>();
+  // Without shared storage, a run listed here might not open on the instance that gets the
+  // next request, so list only the recorded runs; each browser adds its own (run-client.ts).
+  const dirs = EPHEMERAL ? [EXAMPLE_RUN_DIR] : RUN_DIRS;
   // examples/runs reaches the server bundle through outputFileTracingIncludes in next.config.ts.
-  for (const dir of RUN_DIRS) {
+  for (const dir of dirs) {
     if (!fs.existsSync(/*turbopackIgnore: true*/ dir)) continue;
     for (const f of fs.readdirSync(/*turbopackIgnore: true*/ dir).filter((f) => f.endsWith(".json"))) {
       try {
@@ -137,6 +140,6 @@ export function listRuns(limit = 12): RunSummary[] {
       }
     }
   }
-  for (const r of live.values()) byId.set(r.id, summarize(r.id, r.createdAt, r.events));
+  if (!EPHEMERAL) for (const r of live.values()) byId.set(r.id, summarize(r.id, r.createdAt, r.events));
   return [...byId.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, limit);
 }

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import type { Citation, Claim, CitationCheck } from "@/lib/types";
 import type { RunState } from "@/lib/reduce";
+import { SUGGESTIONS } from "@/lib/suggestions";
 import { Pill, ROLE_COLOR, VERDICT_COLOR, cx } from "../ui";
 
 export interface OpenSource {
@@ -13,7 +14,15 @@ export interface OpenSource {
 
 type Tab = "report" | "conflicts" | "evidence";
 
-export function ReportView({ state, onOpen }: { state: RunState; onOpen: (s: OpenSource) => void }) {
+export function ReportView({
+  state,
+  onOpen,
+  onAsk,
+}: {
+  state: RunState;
+  onOpen: (s: OpenSource) => void;
+  onAsk: (question: string) => void;
+}) {
   const [tab, setTab] = useState<Tab>("report");
   const report = state.report;
 
@@ -32,6 +41,7 @@ export function ReportView({ state, onOpen }: { state: RunState; onOpen: (s: Ope
     return m;
   }, [state.checks]);
 
+  const empty = !!report && report.summary.length + report.sections.reduce((n, s) => n + s.claims.length, 0) === 0;
   const judgments = Object.values(state.judgments);
   const count = (v: string) => judgments.filter((j) => j.verdict === v).length;
   const exact = state.checks.filter((c) => c.quoteStatus === "exact").length;
@@ -63,7 +73,9 @@ export function ReportView({ state, onOpen }: { state: RunState; onOpen: (s: Ope
 
       <div className="min-h-0 flex-1 overflow-y-auto">
         {tab === "report" &&
-          (report ? (
+          (report && empty ? (
+            <NotCovered state={state} onAsk={onAsk} />
+          ) : report ? (
             <article className="mx-auto max-w-[760px] px-6 py-6">
               <div className="flex flex-wrap gap-2">
                 <Pill>{judgments.length || report.summary.length + report.sections.reduce((n, s) => n + s.claims.length, 0)} claims</Pill>
@@ -271,6 +283,37 @@ function QuoteCard({
         {p ? `${p.docTitle} · ${p.source}` : side.passageId}
       </p>
     </button>
+  );
+}
+
+function NotCovered({ state, onAsk }: { state: RunState; onAsk: (question: string) => void }) {
+  // An empty report can also mean the researchers broke, which says nothing about the documents.
+  const failed = Object.values(state.agents).some((a) => a.role === "researcher" && a.status === "failed");
+  return (
+    <div className="mx-auto max-w-[760px] px-6 py-8">
+      <h1 className="text-2xl font-semibold tracking-tight text-balance">
+        {failed ? "The research didn’t complete" : "The documents don’t cover this question"}
+      </h1>
+      <p className="mt-3 leading-relaxed text-muted">
+        {failed
+          ? "One or more researchers failed and the others found no evidence. The trace shows what went wrong."
+          : `The researchers found nothing in the corpus that answers “${state.question}”, so there is no report rather than a guess. Add a document on the topic from the home page, or try a question the corpus does cover:`}
+      </p>
+      {!failed && (
+        <ul className="mt-5 space-y-2">
+          {SUGGESTIONS.map((s) => (
+            <li key={s}>
+              <button
+                onClick={() => onAsk(s)}
+                className="w-full rounded-lg border border-line px-4 py-2.5 text-left text-sm text-muted transition hover:border-accent/50 hover:text-ink"
+              >
+                {s}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 

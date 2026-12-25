@@ -161,7 +161,7 @@ export function summarize(id: string, createdAt: string, events: RunEvent[]): Ru
     engine: s.engine,
     createdAt,
     status: s.status === "idle" ? "running" : s.status,
-    claims: judgments.length || undefined,
+    claims: s.status === "done" ? judgments.length : undefined,
     supported: judgments.filter((j) => j.verdict === "supported").length || undefined,
     contradictions: s.contradictions.length || undefined,
     durationMs: s.stats?.durationMs,

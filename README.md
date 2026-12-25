@@ -63,7 +63,7 @@ run.started → agent.started → tool.call → tool.result → findings → rep
 ```
 
 - **Server** (`src/lib/runs.ts`): runs live in an in-memory registry, fan events out to subscribers, and are written to `.data/runs/<id>.json` when they finish (on Vercel, whose filesystem is read-only, to the OS temp dir instead, which lasts only while the instance is warm; `TRACER_DATA_DIR` overrides). Recorded examples in `examples/runs/` are listed alongside them.
-- **Transport** (`src/app/api/runs/[id]/events/route.ts`): Server-Sent Events. A subscriber gets the log so far, then live events. Reloading the page or opening the run from another tab works mid-run.
+- **Transport** (`src/lib/sse.ts`, `src/lib/run-client.ts`): Server-Sent Events. The `POST` that starts a run also streams it, so a run never depends on a second request reaching the same serverless instance. The browser keeps its own finished runs in `localStorage`. `GET /api/runs/[id]/events` replays stored runs and, on a single server, re-attaches to one mid-run after a reload. On Vercel a reload stops the run, and the page offers to run it again.
 - **Client** (`src/lib/reduce.ts`): one pure reducer turns `RunEvent[]` into the whole UI state. The live view, the replay scrubber and the run list all use it.
 - **Engines** (`src/lib/engine/`): `claude.ts` and `offline.ts` implement the same four-method `Engine` interface. The orchestrator owns sequencing, parallelism and events, so engines only describe what an agent does.
 - **Retrieval** (`src/lib/corpus.ts`): markdown documents are split into paragraph passages with stable ids (`doc#3`) and indexed with BM25, with headings and titles weighted in. You can add your own documents from the home page.
@@ -96,6 +96,8 @@ examples/runs/              recorded example runs (scripts/record-examples.ts)
 src/lib/types.ts            event protocol and domain types
 src/lib/reduce.ts           events → UI state (shared by client and server)
 src/lib/runs.ts             run registry, SSE fan-out, persistence
+src/lib/sse.ts              run → SSE response
+src/lib/run-client.ts       starts and follows runs in the browser
 src/lib/datadir.ts          where runs and user documents are stored
 src/lib/corpus.ts           loading, chunking, BM25, user documents
 src/lib/engine/

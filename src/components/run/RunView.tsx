@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { RunEvent } from "@/lib/types";
+import type { EngineKind, RunEvent } from "@/lib/types";
 import { reduce } from "@/lib/reduce";
+import { followRun, interruptedRun, startRun, stopRun } from "@/lib/run-client";
 import { Card, Dot, NavBar, Pill, cx, fmtMs } from "../ui";
 import { AgentGraph } from "./AgentGraph";
 import { ReportView, type OpenSource } from "./ReportView";
@@ -13,6 +14,13 @@ import { Trace } from "./Trace";
 
 export function RunView() {
   const { id } = useParams<{ id: string }>();
+  // Keyed by run, so starting another run from this page begins with clean state.
+  return <Run key={id} id={id} />;
+}
+
+function Run({ id }: { id: string }) {
+  const router = useRouter();
+  const [startError, setStartError] = useState<string | null>(null);
   const [events, setEvents] = useState<RunEvent[]>([]);
   const [missing, setMissing] = useState(false);
   const [streamDone, setStreamDone] = useState(false);
@@ -24,8 +32,15 @@ export function RunView() {
   const lastWall = useRef<{ wall: number; t: number }>({ wall: 0, t: 0 });
   const [clock, setClock] = useState(0);
 
-  // Live stream: the server replays the log, then pushes new events.
+  // A run this browser started streams through run-client. Any other run comes from the
+  // server, which replays the log, then pushes new events.
   useEffect(() => {
+    const unfollow = followRun(id, (s) => {
+      lastWall.current = { wall: Date.now(), t: s.events.at(-1)?.t ?? 0 };
+      setEvents(s.events);
+      if (s.ended) setStreamDone(true);
+    });
+    if (unfollow) return unfollow;
     const es = new EventSource(`/api/runs/${id}/events`);
     const seen = new Set<number>();
     es.onmessage = (m) => {
@@ -83,17 +98,34 @@ export function RunView() {
   const openSource = useCallback((s: OpenSource) => setSource(s), []);
   const closeSource = useCallback(() => setSource(null), []);
 
-  async function cancel() {
-    await fetch(`/api/runs/${id}/cancel`, { method: "POST" });
-  }
+  const ask = useCallback(
+    async (question: string, engine?: EngineKind) => {
+      setStartError(null);
+      try {
+        router.push(`/runs/${await startRun(question, engine)}`);
+      } catch (err) {
+        setStartError((err as Error).message);
+      }
+    },
+    [router],
+  );
 
   if (missing) {
+    const cut = interruptedRun(id);
     return (
       <>
         <NavBar />
         <main className="mx-auto max-w-xl p-16 text-center">
-          <h1 className="text-xl font-semibold">Run not found</h1>
-          <p className="mt-2 text-muted">It may have been started before the server restarted without finishing.</p>
+          <h1 className="text-xl font-semibold">{cut ? "This run was interrupted" : "Run not found"}</h1>
+          <p className="mt-2 text-muted">
+            {cut ? `The page was closed or reloaded before it finished: “${cut.question}”` : "Runs can be reopened in the browser that started them."}
+          </p>
+          {cut && (
+            <button onClick={() => ask(cut.question, cut.engine)} className="mt-6 block w-full rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-black">
+              Run it again
+            </button>
+          )}
+          {startError && <p className="mt-3 text-sm text-bad">{startError}</p>}
           <Link href="/" className="mt-6 inline-block text-accent hover:underline">
             ← Ask a new question
           </Link>
@@ -113,7 +145,7 @@ export function RunView() {
         right={
           <>
             {live && (
-              <button onClick={cancel} className="text-xs text-muted hover:text-bad">
+              <button onClick={() => stopRun(id)} className="text-xs text-muted hover:text-bad">
                 Stop run
               </button>
             )}
@@ -170,7 +202,8 @@ export function RunView() {
           </Card>
         </div>
         <Card className="flex min-h-[420px] flex-col">
-          <ReportView state={view} onOpen={openSource} />
+          <ReportView state={view} onOpen={openSource} onAsk={(q) => ask(q, view.engine)} />
+          {startError && <p className="px-6 pb-4 text-sm text-bad">{startError}</p>}
         </Card>
       </main>
 
